@@ -8,6 +8,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sm: <https://ster.dev/ns/map#> .
 @prefix st: <https://ster.dev/ns/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -399,9 +400,64 @@ ant:ZoneReglementaire a owl:Class ;
     rdfs:label "Zone réglementaire"@fr ;
     rdfs:comment "Emprise porteuse d'une règle : zonage PLU, prescription, servitude, périmètre de protection."@fr ;
     rdfs:subClassOf ant:ObjetGeographique ;
-    note:note """Une seule classe pour toutes les zones, différenciées par `ant:typeDeZone`
-vers la taxonomie SKOS. **Ne créez pas** ZoneHumide, EBC, ZoneAgricole comme sous-classes OWL :
-le graphe VOWL deviendrait illisible et la taxonomie fait le travail bien mieux.""" .
+    note:note """Chaque zone porte `ant:typeDeZone` (taxonomie SKOS, pour filtrer) **et** la sous-classe de son type
+ci-dessous : ster colore la carte et sa légende d'après la classe la plus précise de la zone, et `sm:colour`
+(vocabulaire de carte de ster) fixe la couleur d'un type. Les couleurs de A / N / U / AU sont celles du site généré.""" .
+
+ant:ZoneAgricole a owl:Class ;
+    rdfs:label "Zone agricole (A)"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#f2c230" .
+
+ant:ZoneNaturelle a owl:Class ;
+    rdfs:label "Zone naturelle (N)"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#4cc16f" .
+
+ant:ZoneUrbaine a owl:Class ;
+    rdfs:label "Zone urbaine (U)"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#f0627f" .
+
+ant:ZoneAUrbaniser a owl:Class ;
+    rdfs:label "Zone à urbaniser (AU)"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#fb923c" .
+
+ant:ZoneHumide a owl:Class ;
+    rdfs:label "Zone humide protégée"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#2b8cbe" .
+
+ant:EspaceBoiseClasse a owl:Class ;
+    rdfs:label "Espace boisé classé"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#006d2c" .
+
+ant:HaieTalus a owl:Class ;
+    rdfs:label "Haie ou talus à préserver"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#8c6d31" .
+
+ant:CoursEauProtege a owl:Class ;
+    rdfs:label "Cours d'eau protégé"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#1d4ed8" .
+
+ant:ElementPatrimoineLocal a owl:Class ;
+    rdfs:label "Élément de patrimoine local"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#7c3aed" .
+
+ant:PerimetreAbords a owl:Class ;
+    rdfs:label "Périmètre des abords de monument"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#b45309" .
+
+ant:BandeDeReglement a owl:Class ;
+    rdfs:label "Bande de règlement (recul)"@fr ;
+    rdfs:subClassOf ant:ZoneReglementaire ;
+    sm:colour "#6b7280" .
 
 ant:debuteLe a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -872,3 +928,38 @@ ant:uniteLimite a owl:DatatypeProperty ;
     rdfs:label "unité de la valeur limite"@fr ;
     rdfs:domain ant:RegleDeZone ;
     rdfs:range xsd:string .
+
+
+# ═══ Zonage complet du PLU (tools/plu_zones.py) ═══
+
+ant:DefinitionDeZone a owl:Class ;
+    rdfs:label "Définition d'un secteur du PLU"@fr ;
+    rdfs:comment "Définition d'un code de zonage (Uhb, 1AUhc, Ah, Nh…) d'après le règlement écrit : une fiche par code, partagée par tous les polygones de ce code."@fr ;
+    note:note "Les polygones (ant:ZoneReglementaire) renvoient à leur définition par ant:definiePar. Le texte vient du préambule de chaque chapitre du règlement écrit (OCR : sources/plu/reglement_ocr.txt, à relire sur le PDF)." .
+
+ant:codeZone a owl:DatatypeProperty ;
+    rdfs:label "code du secteur"@fr ;
+    rdfs:range xsd:string ;
+    note:note "Libellé court du zonage au règlement graphique : A, Ah, Ai, At, N, Nh, NL, Uha, Uhb, 1AUhc, 2AUib…" .
+
+ant:definiePar a owl:ObjectProperty ;
+    rdfs:label "défini par"@fr ;
+    rdfs:domain ant:ZoneReglementaire ;
+    rdfs:range ant:DefinitionDeZone .
+
+ant:surfaceHa a owl:DatatypeProperty ;
+    rdfs:label "surface (ha)"@fr ;
+    rdfs:domain ant:ZoneReglementaire ;
+    rdfs:range xsd:decimal ;
+    note:note "Surface du polygone dans la projection locale du dossier ; l'écart avec les surfaces du rapport de présentation tient à l'arrondi et à la simplification." .
+
+ant:statutPlu a owl:DatatypeProperty ;
+    rdfs:label "statut au regard du PLU"@fr ;
+    rdfs:domain ant:ZoneReglementaire ;
+    rdfs:range xsd:string ;
+    note:note "« en vigueur », ou « créée en 2026 (procédure) » pour les secteurs issus des révisions allégées approuvées le 5 mars 2026." .
+
+ant:creeParProcedure a owl:ObjectProperty ;
+    rdfs:label "créée par la procédure"@fr ;
+    rdfs:domain ant:ZoneReglementaire ;
+    rdfs:range ant:Evenement .

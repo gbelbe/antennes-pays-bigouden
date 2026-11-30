@@ -47,32 +47,32 @@ dos:hameau-kerfilin a owl:NamedIndividual, ant:LieuDit ;
     ant:distanceParcelle 67 ;
     note:note "Hameau riverain, classé en zone d'habitat Ub au PLU de Saint-Jean-Trolimon." .
 
-dos:zone-plu-a a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:zone-plu-a a owl:NamedIndividual, ant:ZoneReglementaire, ant:ZoneAgricole ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Zone A du PLU de Plonéour-Lanvern"@fr ; ant:typeDeZone skt:zone-A .
 
-dos:haie-nord a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:haie-nord a owl:NamedIndividual, ant:ZoneReglementaire, ant:HaieTalus ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Haie/talus protégé — 183 m"@fr ; ant:typeDeZone skt:haie-talus ;
     geo:asWKT "LINESTRING(-4.274979 47.874708, -4.275156 47.874955, -4.275170 47.874985, -4.275308 47.875279, -4.275340 47.875604, -4.275304 47.875673, -4.275325 47.875886, -4.275347 47.876306)"^^geo:wktLiteral .
-dos:haie-sud a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:haie-sud a owl:NamedIndividual, ant:ZoneReglementaire, ant:HaieTalus ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Haie/talus protégé — 121 m"@fr ; ant:typeDeZone skt:haie-talus ;
     geo:asWKT "LINESTRING(-4.275170 47.874985, -4.274414 47.875150, -4.273628 47.875313)"^^geo:wktLiteral .
-dos:zone-humide-voisine a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:zone-humide-voisine a owl:NamedIndividual, ant:ZoneReglementaire, ant:ZoneHumide ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Zone humide protégée (à 8 m)"@fr ; ant:typeDeZone skt:zone-humide ;
     ant:distanceParcelle 8 ;
     geo:asWKT "POLYGON((-4.269292 47.873784, -4.269192 47.873433, -4.269338 47.873374, -4.269647 47.873205, -4.269825 47.872985, -4.269868 47.872967, -4.270457 47.872797, -4.270677 47.872763, -4.271848 47.872584, -4.272081 47.872721, -4.272394 47.872896, -4.272493 47.872951, -4.272611 47.873017, -4.272594 47.873029, -4.272577 47.873042, -4.272561 47.873120, -4.272423 47.873147, -4.272178 47.873180, -4.271976 47.873258, -4.271722 47.873288, -4.271459 47.873314, -4.271236 47.873370, -4.271146 47.873424, -4.271096 47.873648, -4.271218 47.873958, -4.271329 47.874046, -4.271627 47.874081, -4.271945 47.874068, -4.272324 47.873978, -4.272649 47.873892, -4.272758 47.873903, -4.273000 47.873965, -4.273254 47.873956, -4.273438 47.873879, -4.273878 47.873786, -4.273878 47.873786, -4.273878 47.873786, -4.274935 47.874640, -4.274536 47.874759, -4.273960 47.874116, -4.273688 47.874144, -4.273457 47.874147, -4.273272 47.874093, -4.273086 47.874058, -4.272857 47.874107, -4.272610 47.874122, -4.272398 47.874135, -4.272334 47.874181, -4.272333 47.874311, -4.272456 47.874544, -4.272315 47.874624, -4.271987 47.874633, -4.271777 47.874592, -4.271675 47.874561, -4.271511 47.874190, -4.270950 47.874340, -4.271079 47.874770, -4.271303 47.875524, -4.270604 47.875657, -4.269964 47.875797, -4.269707 47.875876, -4.269578 47.875834, -4.269543 47.875757, -4.269581 47.875355, -4.269663 47.874738, -4.269631 47.874676, -4.269521 47.874558, -4.268469 47.874100, -4.267888 47.873837, -4.267657 47.873601, -4.267629 47.873513, -4.267895 47.873550, -4.268131 47.873636, -4.268155 47.873735, -4.268137 47.873837, -4.268207 47.873882, -4.268417 47.873934, -4.268510 47.873914, -4.268734 47.873835, -4.268906 47.873846, -4.269025 47.873860, -4.269132 47.873861, -4.269158 47.873974, -4.269247 47.874076, -4.269421 47.874228, -4.269437 47.874281, -4.269292 47.873784))"^^geo:wktLiteral ;
     note:note "Bord situé à 8 m de la parcelle. Vérifier le tracé de la piste d'accès et l'exutoire des eaux de la dalle béton." .
 
-dos:ebc-voisin a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:ebc-voisin a owl:NamedIndividual, ant:ZoneReglementaire, ant:EspaceBoiseClasse ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Espace boisé classé (à 34 m)"@fr ; ant:typeDeZone skt:ebc ;
     ant:distanceParcelle 34 ;
     geo:asWKT "POLYGON((-4.275304 47.876159, -4.275321 47.876078, -4.275332 47.875903, -4.275315 47.875771, -4.275292 47.875683, -4.275309 47.875638, -4.275342 47.875591, -4.275318 47.875503, -4.275295 47.875285, -4.275418 47.875237, -4.275616 47.875587, -4.276450 47.875385, -4.276836 47.875292, -4.276421 47.874568, -4.276732 47.874463, -4.276736 47.874467, -4.277425 47.875202, -4.277859 47.875855, -4.278006 47.875863, -4.278164 47.876166, -4.277872 47.876212, -4.277886 47.876254, -4.277747 47.876280, -4.277166 47.876387, -4.277006 47.876407, -4.276962 47.876325, -4.276603 47.876379, -4.276457 47.876392, -4.276195 47.876411, -4.275456 47.876564, -4.275354 47.876399, -4.275323 47.876251, -4.275304 47.876159))"^^geo:wktLiteral .
 
-dos:abords-trevilit a owl:NamedIndividual, ant:ZoneReglementaire ;
+dos:abords-trevilit a owl:NamedIndividual, ant:ZoneReglementaire, ant:PerimetreAbords ;
     ant:dansLieu dos:lieudit-kerfilin-sud ;
     rdfs:label "Périmètre des abords — Manoir de Trévilit"@fr ;
     ant:distanceParcelle 163 ;
@@ -375,7 +375,7 @@ dos:doc-panneau a owl:NamedIndividual, ant:Document ;
     note:note "À photographier daté, chaque semaine, dès son apparition. Un panneau absent ou incomplet ne déclenche pas le délai de recours." .
 
 dos:doc-mail-mairie a owl:NamedIndividual, ant:Document ;
-    rdfs:label "Courriel de demande de communication à la mairie"@fr ; ant:natureDocument skt:doc-courriel ;
+    rdfs:label "Courriel de demande de communication à la mairie (envoyé le 2026-10-20)"@fr ; ant:natureDocument skt:doc-courriel ;
     ant:urlSource "mail_mairie.txt"^^xsd:anyURI .
 dos:doc-mail-matrice a owl:NamedIndividual, ant:Document ;
     rdfs:label "Courriel 6815-EM-SD au SDIF"@fr ; ant:natureDocument skt:doc-matrice ;
@@ -383,6 +383,9 @@ dos:doc-mail-matrice a owl:NamedIndividual, ant:Document ;
 dos:doc-mail-spf a owl:NamedIndividual, ant:Document ;
     rdfs:label "Courriel 3233-SD au SPF de Quimper"@fr ; ant:natureDocument skt:doc-spf ;
     ant:urlSource "mail_publicite_fonciere.txt"^^xsd:anyURI .
+dos:doc-arrete-dp-00073 a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Arrêté de non-opposition avec prescriptions, DP 029 174 26 00073 (division, hameau de Saint-Julien)"@fr ; ant:natureDocument skt:doc-preuve ;
+    note:note "Hors projet d'antenne. Déclaration préalable de division d'un terrain (lot de 1 320 m², parcelles YT130 et YT123, 4 164 m², zone Uhc du PLU révisé le 2026-03-05), déposée le 2026-05-22, arrêté du maire daté du 2026-06-08 (tampon peu lisible). Avis de la SAUR du 2026-06-02. Les demandeurs sont des personnes physiques : leurs noms et adresses ne sont pas repris. Copie conservée hors dépôt public." .
 dos:doc-carte-covisibilite a owl:NamedIndividual, ant:Document ;
     rdfs:label "Carte de covisibilité manoir / parcelle"@fr ; ant:natureDocument skt:doc-preuve ;
     ant:urlSource "covisibilite_manoir_trevilit.jpg"^^xsd:anyURI .
@@ -445,6 +448,11 @@ dos:ev-affichage-terrain a owl:NamedIndividual, ant:Evenement ;
     ant:evenementDe dos:dp-29174-26-00122 ; ant:prouvePar dos:doc-panneau, dos:doc-photo-panneau ;
     note:note "**Événement pivot de tout le calendrier contentieux.** Pose du panneau constatée par l'utilisateur le 14 octobre 2026 ; photo reçue le même jour à 19 h 11 (dos:doc-photo-panneau). **Le panneau porte un autocollant « constat dressé par commissaire de justice » (ABC Huissiers) : la date de ce constat est inconnue et peut précéder le 14 octobre.** Par prudence, le délai de recours est à compter de la date la plus ancienne possible tant que le constat n'est pas obtenu (dos:ev-constat-huissier). Le délai ne court utilement que si l'affichage est continu et conforme (R. 600-2) ; numéro de dossier discordant : voir dos:moyen-numero-panneau." .
 
+dos:ev-reunion-info a owl:NamedIndividual, ant:Evenement ;
+    rdfs:label "Réunion d'information publique à Plonéour-Lanvern (2026-10-22)"@fr ; ant:dateEvenement "2026-10-22"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00122 ;
+    note:note "Réunion annoncée par le maire dans son courrier du 9 septembre (dos:ev-courrier-maire). Date et lieu (Plonéour) donnés par l'utilisateur. Elle tombe huit jours après la pose du panneau (dos:ev-affichage-terrain), donc **pendant** le délai de recours, qu'elle ne suspend pas. Compte rendu et pièces remises non encore versés au dossier." .
+
 dos:ev-constat-huissier a owl:NamedIndividual, ant:Evenement ;
     rdfs:label "Constat d'affichage par commissaire de justice — date inconnue"@fr ;
     ant:evenementDe dos:dp-29174-26-00122 ; ant:prouvePar dos:doc-constat-huissier ;
@@ -465,7 +473,7 @@ dos:delai-recours a owl:NamedIndividual, ant:Delai ;
     rdfs:label "Délai de recours contentieux (2 mois)"@fr ; ant:duree "2 mois" ;
     ant:debuteLe "2026-10-14"^^xsd:date ; ant:expireLe "2026-12-14"^^xsd:date ;
     ant:declenchePar dos:ev-affichage-terrain ; ant:fondementDuDelai dos:art-r600-2 ;
-    note:note "Déclenché par la pose du panneau le 14 octobre 2026 (date déclarée, à prouver). Échéance **la plus tardive possible** : 14 décembre 2026, sous réserve d'un affichage continu pendant 2 mois ; **elle serait plus précoce si le constat d'huissier (autocollant ABC Huissiers sur le panneau) date d'avant le 14 octobre**. Un panneau retiré ou irrégulier repousse le point de départ. Ne pas attendre le 14 décembre pour agir : demander la date du constat. Prévoir la notification (15 jours) bien avant. Délai de forclusion, et non de prescription." .
+    note:note "Déclenché par la pose du panneau le 14 octobre 2026 (date déclarée, à prouver). **Date d'expiration du délai, après les 2 mois d'affichage du panneau sur le site du chantier : 14 décembre 2026** (confirmée par l'utilisateur). Échéance **la plus tardive possible** : 14 décembre 2026, sous réserve d'un affichage continu pendant 2 mois ; **elle serait plus précoce si le constat d'huissier (autocollant ABC Huissiers sur le panneau) date d'avant le 14 octobre**. Un panneau retiré ou irrégulier repousse le point de départ. Ne pas attendre le 14 décembre pour agir : demander la date du constat. Prévoir la notification (15 jours) bien avant. Délai de forclusion, et non de prescription." .
 
 dos:delai-notification a owl:NamedIndividual, ant:Delai ;
     rdfs:label "Notification du recours (15 jours)"@fr ; ant:duree "15 jours" ;
@@ -562,7 +570,14 @@ dos:act-mail-mairie a owl:NamedIndividual, ant:Action ;
     ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ; ant:produit dos:doc-mail-mairie ;
     ant:soutient dos:moyen-seuil-pc, dos:moyen-talus, dos:moyen-dim ;
     ant:sousEcheanceDe dos:delai-instruction ;
-    ant:statut skt:a-faire ; ant:echeance "2026-09-16"^^xsd:date .
+    ant:statut skt:envoye ; ant:echeance "2026-09-16"^^xsd:date ;
+    note:note "Envoyé le 2026-10-20 à 15 h 13 par le porteur du dossier (version corrigée : pièces numérotées, dont l'attestation de qualité du demandeur et la décision). Trois autres personnes en copie. Réponse attendue ; relancer ou passer en mairie si rien sous quelques jours." .
+
+dos:ev-mail-mairie-envoye a owl:NamedIndividual, ant:Evenement ;
+    rdfs:label "Envoi à la mairie de la demande de communication du dossier de DP"@fr ;
+    ant:dateEvenement "2026-10-20"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00122 ; ant:prouvePar dos:doc-mail-mairie ;
+    note:note "Demande de communication fondée sur les articles L.311-1 et L.311-9 du CRPA. Pièces demandées : cerfa avec identité du demandeur, attestation de qualité et de mandat, DP1 à DP8, emprise et surface de plancher, dossier d'information du maire, décision (ou certificat de non-opposition). **Réponse non reçue à ce jour.** Sans réponse dans le mois, saisine possible de la CADA. Les mails au SPF de Quimper (3233-SD) et au SDIF (6815-EM-SD) restent à envoyer : formulaires à remplir et signer." .
 
 dos:act-visite-mairie a owl:NamedIndividual, ant:Action ;
     rdfs:label "Se présenter au service urbanisme et consulter le dossier"@fr ;
@@ -656,8 +671,8 @@ dos:act-saint-jean-trolimon a owl:NamedIndividual, ant:Action ;
 
 dos:act-reunion-publique a owl:NamedIndividual, ant:Action ;
     rdfs:label "Suivre la réunion d'information publique annoncée par le maire"@fr ;
-    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ; ant:statut skt:a-faire ;
-    note:note "Date inconnue. Y poser les questions du dossier : simulation d'exposition, justification de non-partage, emprise exacte, hauteur de 32,65 m, calendrier T2/T3 2027." .
+    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ; ant:statut skt:a-faire ; ant:echeance "2026-10-22"^^xsd:date ;
+    note:note "**Réunion d'information le 22 octobre 2026 à Plonéour-Lanvern** (date communiquée par l'utilisateur ; voir dos:ev-reunion-info). Y poser les questions du dossier : simulation d'exposition, justification de non-partage, emprise exacte, hauteur de 32,65 m, calendrier T2/T3 2027." .
 
 dos:ev-travaux-prevus a owl:NamedIndividual, ant:Evenement ;
     rdfs:label "Début des travaux prévu — 2e trimestre 2027 (indicatif)"@fr ; ant:dateEvenement "2027-04-01"^^xsd:date ;
