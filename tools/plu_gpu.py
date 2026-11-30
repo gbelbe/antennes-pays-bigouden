@@ -89,6 +89,8 @@ def load(ep):
 
 
 # ── 1. entités issues du GPU ────────────────────────────────────────────────
+# Une sous-classe par type de zone : ster colore la carte et sa légende d'après la classe la plus précise.
+CLS = {'skt:zone-A': 'ant:ZoneAgricole', 'skt:zone-N': 'ant:ZoneNaturelle', 'skt:zone-U': 'ant:ZoneUrbaine', 'skt:zone-AU': 'ant:ZoneAUrbaniser', 'skt:zone-humide': 'ant:ZoneHumide', 'skt:ebc': 'ant:EspaceBoiseClasse', 'skt:haie-talus': 'ant:HaieTalus', 'skt:cours-eau': 'ant:CoursEauProtege', 'skt:element-patrimoine-local': 'ant:ElementPatrimoineLocal', 'skt:bande-de-regle': 'ant:BandeDeReglement', 'skt:perimetre-abords': 'ant:PerimetreAbords'}
 ZONE_TYPE = {"A": "skt:zone-A", "N": "skt:zone-N", "U": "skt:zone-U", "AU": "skt:zone-AU"}
 items = []   # dict(id, label, type, commune, geom, props, note)
 for f in load("zone-urba"):
@@ -254,7 +256,7 @@ w("""@prefix ant:  <https://kersalous.bzh/ontology/antenne#> .
 
 # Fichier généré par tools/plu_gpu.py (ne pas modifier à la main).
 # Sources : Géoportail de l'urbanisme (API Carto IGN), BD TOPO (WFS Géoplateforme), règlement écrit du PLU.
-# Les géométries sont coupées à %d m autour du pylône ; les distances sont des distances géodésiques approchées
+# Les prescriptions sont coupées à %d m autour du pylône (les zones du zonage, entières) ; les distances sont des distances géodésiques approchées
 # (projection locale), au mètre près.
 
 <https://kersalous.bzh/reglement> a owl:Ontology ;
@@ -279,7 +281,7 @@ for it in items:
     if it["existing"]:
         po = [f"ant:distanceProjet {it['d_pylone']}", f"ant:origineGpu \"{esc(it['idurba'])}\""]
         if it["id"] == "dos:zone-plu-a":
-            po.append(f"geo:asWKT \"{wkt_out(it['g'].intersection(WINDOW))}\"^^geo:wktLiteral")
+            po.append(f"geo:asWKT \"{wkt_out(it['g'])}\"^^geo:wktLiteral")   # zonage : polygone entier (plus coupé à 550 m)
         po.append("prov:wasDerivedFrom src:apicarto-gpu-2026-10")
         w(f"{it['id']} " + " ;\n    ".join(po) + " .\n")
         continue
@@ -289,17 +291,17 @@ for it in items:
     else:
         label = f"{it['lib']} — PLU de {com_name}"
         text = f"Prescription « {it['long']} » ({it['idurba']}), à {it['d_pylone']} m du pylône et {it['d_parcelle']} m de la parcelle."
-    w(f"{it['id']} a owl:NamedIndividual, ant:ZoneReglementaire ;")
+    w(f"{it['id']} a owl:NamedIndividual, ant:ZoneReglementaire, {CLS[it['type']]} ;")
     w(f"    rdfs:label \"{esc(label)}\"@fr ;\n    ant:typeDeZone {it['type']} ;\n    ant:dansLieu {com_id} ;")
     w(f"    ant:distanceProjet {it['d_pylone']} ;\n    ant:distanceParcelle {it['d_parcelle']} ;")
     w(f"    ant:origineGpu \"{esc(it['idurba'])}\" ;")
-    w(f"    geo:asWKT \"{wkt_out(it['g'].intersection(WINDOW))}\"^^geo:wktLiteral ;")
+    w(f"    geo:asWKT \"{wkt_out(it['g'] if it['src'] == 'zone-urba' else it['g'].intersection(WINDOW))}\"^^geo:wktLiteral ;")
     w(f"    prov:wasDerivedFrom src:apicarto-gpu-2026-10 ;")
     w(f"    note:note \"{esc(text)}\" .\n")
 
 w("# ═══ Bandes de règlement (géométries dérivées) ═══\n")
 for b in bands:
-    w(f"{b['id']} a owl:NamedIndividual, ant:ZoneReglementaire ;")
+    w(f"{b['id']} a owl:NamedIndividual, ant:ZoneReglementaire, {CLS['skt:bande-de-regle']} ;")
     w(f"    rdfs:label \"{esc(b['label'])}\"@fr ;\n    ant:typeDeZone skt:bande-de-regle ;\n    ant:dansLieu dos:lieudit-kerfilin-sud ;")
     w(f"    ant:rayonAffichage {b['radius']} ;\n    ant:distanceProjet {b['d_pylone']} ;\n    ant:distanceParcelle {b['d_parcelle']} ;")
     w(f"    ant:geometrieDerivee true ;")
