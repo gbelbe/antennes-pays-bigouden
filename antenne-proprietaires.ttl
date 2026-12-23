@@ -499,3 +499,6 @@ dos:support-anfr-3330002 a owl:NamedIndividual, ant:SupportAntenne ;
 # ── Site projeté ──
 dos:projet-pylone ant:proprietaireSupport skt:prop-73 ;
     note:note "Propriétaire **attendu** : le demandeur de la DP est Phoenix France Infrastructures. Ce n'est pas une donnée ANFR (le support n'existe pas au registre) ; à confirmer par l'attestation de mandat et le bail avec le propriétaire du terrain." .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+dos:operateur-sfr rdfs:comment "None, opérateur de réseau mobile."@fr .

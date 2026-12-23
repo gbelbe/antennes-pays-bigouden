@@ -1478,3 +1478,56 @@ dos:moyen-dim ant:concordeAvecConcept skt:m-dim .
 dos:moyen-dim-incomplet ant:concordeAvecConcept skt:m-dim .
 dos:moyen-delai-dim ant:concordeAvecConcept skt:m-dim .
 dos:moyen-ondes ant:concordeAvecConcept skt:m-ondes .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+@prefix src: <https://kersalous.bzh/provenance/> .
+ant:concordeAvecConcept skos:definition "Concept du dossier : correspond au concept du corpus."@fr .
+ant:aPourConcept skos:definition "Concept du dossier : est classée sous le concept."@fr .
+ant:moyenEvoque rdfs:comment "Moyen cité ou discuté dans la décision, sans préjuger de son sort."@fr .
+ant:moyenRetenu rdfs:comment "Moyen que le juge a accueilli."@fr .
+ant:moyenEcarte rdfs:comment "Moyen que le juge a rejeté ou jugé inopérant."@fr .
+ant:resultat rdfs:comment "Issue de la décision."@fr .
+ant:effetProjet rdfs:comment "Conséquence de la décision pour le projet d'antenne."@fr .
+ant:acteAttaque rdfs:comment "Nature de l'acte contesté ou en cause dans la décision."@fr .
+ant:voieDeDroit rdfs:comment "Type de recours ou de procédure ayant saisi le juge."@fr .
+ant:mecanismeProcedural rdfs:comment "Mécanisme de procédure appliqué ou discuté dans la décision."@fr .
+ant:typeRequerant rdfs:comment "Catégorie de la personne qui a saisi le juge."@fr .
+ant:contexteSite rdfs:comment "Caractéristique du site ou de l'ouvrage en cause dans la décision."@fr .
+ant:niveauJuridiction rdfs:comment "Degré de la juridiction qui a rendu la décision."@fr .
+ant:proximiteKersalous rdfs:comment "Degré de ressemblance entre l'affaire jugée et le cas de Kersalous."@fr .
+ant:transferabilite rdfs:comment "Possibilité d'appliquer le motif décisif de la décision au cas de Kersalous."@fr .
+ant:niveauLecture rdfs:comment "Profondeur avec laquelle la décision a été lue et vérifiée."@fr .
+ant:statutLoiLittoral rdfs:comment "Situation d'une commune au regard de la loi Littoral."@fr .
+ant:communeLittorale rdfs:comment "Commune du Finistère concernée par la décision, classée selon la loi Littoral."@fr .
+ant:moyenEcarteDeduit rdfs:comment "Moyen considéré comme écarté parce que la requête a été rejetée ; déduction, et non lecture du motif."@fr .
+ant:scoreProximite rdfs:comment "Note de 0 à 100 mesurant la proximité de la décision avec le cas de Kersalous."@fr .
+ant:detailScore rdfs:comment "Explication du calcul du score de proximité."@fr .
+ant:requerantNomme rdfs:comment "Association ou collectif désigné comme requérant dans la décision."@fr .
+ant:Avocat rdfs:comment "Avocat ou cabinet d'avocats intervenant dans une affaire."@fr .
+ant:avocatRequerant rdfs:comment "Avocat ou cabinet représentant le requérant."@fr .
+ant:avocatAdverse rdfs:comment "Avocat ou cabinet représentant la partie adverse."@fr .
+ant:cheminLocal rdfs:comment "Emplacement du fichier de la décision dans le dépôt."@fr .
+ant:empreinteSha256 rdfs:comment "Empreinte SHA-256 permettant de vérifier l'intégrité du fichier."@fr .
+ant:archiveOrigine rdfs:comment "Archive mensuelle d'open data dont provient la décision."@fr .
+ant:avocatOpenData rdfs:comment "Nom d'avocat tel qu'il figure dans les métadonnées de l'open data."@fr .
+ant:moyenEvoque rdfs:range skos:Concept .
+ant:moyenRetenu rdfs:range skos:Concept .
+ant:moyenEcarte rdfs:range skos:Concept .
+ant:resultat rdfs:range skos:Concept .
+ant:effetProjet rdfs:range skos:Concept .
+ant:acteAttaque rdfs:range skos:Concept .
+ant:voieDeDroit rdfs:range skos:Concept .
+ant:mecanismeProcedural rdfs:range skos:Concept .
+ant:typeRequerant rdfs:range skos:Concept .
+ant:contexteSite rdfs:range skos:Concept .
+ant:niveauJuridiction rdfs:range skos:Concept .
+ant:proximiteKersalous rdfs:range skos:Concept .
+ant:transferabilite rdfs:range skos:Concept .
+ant:niveauLecture rdfs:range skos:Concept .
+ant:statutLoiLittoral rdfs:range skos:Concept .
+ant:communeLittorale rdfs:range skos:Concept .
+ant:moyenEcarteDeduit rdfs:range skos:Concept .
+ant:cheminLocal rdfs:domain src:DecisionOpenData .
+ant:empreinteSha256 rdfs:domain src:DecisionOpenData .
+ant:archiveOrigine rdfs:domain src:DecisionOpenData .
+ant:avocatOpenData rdfs:domain ant:Jurisprudence .
