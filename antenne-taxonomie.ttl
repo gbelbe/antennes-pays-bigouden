@@ -452,9 +452,9 @@ skt:NiveauDeCouverture a skos:Collection ;
     rdfs:label "Niveaux de couverture mobile (ARCEP)"@fr ;
     skos:member skt:niv-tres-bonne, skt:niv-bonne, skt:niv-limitee .
 
-skt:niv-tres-bonne a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Très bonne couverture"@fr ; skos:prefLabel "Très bonne couverture"@fr ; skos:altLabel "TBC" ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 3 ; skos:definition "Code ARCEP TBC. Meilleur niveau de la simulation ; les seuils de signal sont définis par l'ARCEP et ne sont pas recopiés ici."@fr .
-skt:niv-bonne a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Bonne couverture"@fr ; skos:prefLabel "Bonne couverture"@fr ; skos:altLabel "BC" ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 2 ; skos:definition "Code ARCEP BC."@fr .
-skt:niv-limitee a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Couverture limitée"@fr ; skos:prefLabel "Couverture limitée"@fr ; skos:altLabel "CL" ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 1 ; skos:definition "Code ARCEP CL. Réception possible en extérieur mais dégradée."@fr .
+skt:niv-tres-bonne a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Très bonne couverture"@fr ; skos:prefLabel "Très bonne couverture"@fr ; skos:altLabel "TBC"@fr ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 3 ; skos:definition "Code ARCEP TBC. Meilleur niveau de la simulation ; les seuils de signal sont définis par l'ARCEP et ne sont pas recopiés ici."@fr .
+skt:niv-bonne a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Bonne couverture"@fr ; skos:prefLabel "Bonne couverture"@fr ; skos:altLabel "BC"@fr ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 2 ; skos:definition "Code ARCEP BC."@fr .
+skt:niv-limitee a skos:Concept, ant:NiveauDeCouverture ; rdfs:label "Couverture limitée"@fr ; skos:prefLabel "Couverture limitée"@fr ; skos:altLabel "CL"@fr ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:rang 1 ; skos:definition "Code ARCEP CL. Réception possible en extérieur mais dégradée."@fr .
 
 skt:sys-umts-2100 a skos:Concept, ant:SystemeRadio ; rdfs:label "UMTS 2100"@fr ; skos:prefLabel "UMTS 2100"@fr ; skos:inScheme skt:Reseau ; skos:topConceptOf skt:Reseau ; ant:generationDuSysteme skt:gen-3g .
 skt:SystemeRadio skos:member skt:sys-umts-2100 .
@@ -628,3 +628,63 @@ skt:bande-de-regle a skos:Concept,
 skt:Dossier skos:hasTopConcept skt:cours-eau, skt:element-patrimoine-local, skt:bande-de-regle .
 
 skt:TypeDeZone skos:member skt:cours-eau, skt:element-patrimoine-local, skt:bande-de-regle .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+skt:a-faire skos:definition "Statut d'avancement : À faire."@fr .
+skt:doc-avis-depot skos:definition "Nature de document : Avis de dépôt."@fr .
+skt:doc-constat skos:definition "Nature de document : Constat de commissaire de justice."@fr .
+skt:doc-reportage skos:definition "Nature de document : Reportage ou article de presse."@fr .
+skt:doc-courriel skos:definition "Nature de document : Courriel."@fr .
+skt:doc-decision skos:definition "Nature de document : Décision."@fr .
+skt:doc-lrar skos:definition "Nature de document : Lettre recommandée avec AR."@fr .
+skt:doc-matrice skos:definition "Nature de document : Extrait de matrice cadastrale."@fr .
+skt:doc-panneau skos:definition "Nature de document : Panneau d'affichage."@fr .
+skt:doc-photo skos:definition "Nature de document : Photographie datée."@fr .
+skt:doc-plan skos:definition "Nature de document : Plan (DP1 à DP8)."@fr .
+skt:doc-spf skos:definition "Nature de document : Renseignement de publicité foncière."@fr .
+skt:ebc skos:definition "Type de zone ou de protection : Espace boisé classé."@fr .
+skt:envoye skos:definition "Statut d'avancement : Envoyé."@fr .
+skt:haie-talus skos:definition "Type de zone ou de protection : Haie ou talus à préserver."@fr .
+skt:mh-classe skos:definition "Type de zone ou de protection : Monument historique classé."@fr .
+skt:mh-inscrit skos:definition "Type de zone ou de protection : Monument historique inscrit."@fr .
+skt:natura2000 skos:definition "Type de zone ou de protection : Site Natura 2000."@fr .
+skt:obtenu skos:definition "Statut d'avancement : Obtenu / fait."@fr .
+skt:pda skos:definition "Type de zone ou de protection : Périmètre délimité des abords."@fr .
+skt:perimetre-abords skos:definition "Type de zone ou de protection : Périmètre des abords (500 m)."@fr .
+skt:refuse skos:definition "Statut d'avancement : Refusé."@fr .
+skt:relance skos:definition "Statut d'avancement : Relancé."@fr .
+skt:sans-objet skos:definition "Statut d'avancement : Sans objet / abandonné."@fr .
+skt:sans-reponse skos:definition "Statut d'avancement : Sans réponse."@fr .
+skt:sup-ac1 skos:definition "Type de zone ou de protection : AC1 — monuments historiques."@fr .
+skt:sup-as1 skos:definition "Type de zone ou de protection : AS1 — captage d'eau potable."@fr .
+skt:sup-i4 skos:definition "Type de zone ou de protection : I4 — lignes électriques."@fr .
+skt:znieff skos:definition "Type de zone ou de protection : ZNIEFF."@fr .
+skt:zone-A skos:definition "Type de zone ou de protection : Zone agricole (A)."@fr .
+skt:zone-AU skos:definition "Type de zone ou de protection : Zone à urbaniser (AU)."@fr .
+skt:zone-N skos:definition "Type de zone ou de protection : Zone naturelle (N)."@fr .
+skt:zone-U skos:definition "Type de zone ou de protection : Zone urbaine (U)."@fr .
+skt:zone-humide skos:definition "Type de zone ou de protection : Zone humide protégée (L.151-23)."@fr .
+skt:doc-correspondance skos:definition "Axe de classement : Correspondance."@fr .
+skt:doc-foncier skos:definition "Axe de classement : Document foncier."@fr .
+skt:doc-preuve skos:definition "Axe de classement : Preuve."@fr .
+skt:en-cours skos:definition "Axe de classement : En cours."@fr .
+skt:servitude skos:definition "Axe de classement : Servitude d'utilité publique."@fr .
+skt:doc-urbanisme skos:definition "Axe de classement : Pièce d'urbanisme."@fr .
+skt:protection-patrimoine skos:definition "Axe de classement : Protection patrimoniale."@fr .
+skt:zonage skos:definition "Axe de classement : Zonage d'urbanisme."@fr .
+skt:protection-env skos:definition "Axe de classement : Protection environnementale."@fr .
+skt:sys-gsm-900 skos:definition "Système radio GSM 900."@fr .
+skt:sys-umts-900 skos:definition "Système radio UMTS 900."@fr .
+skt:sys-lte-700 skos:definition "Système radio LTE 700."@fr .
+skt:sys-lte-800 skos:definition "Système radio LTE 800."@fr .
+skt:sys-lte-900 skos:definition "Système radio LTE 900."@fr .
+skt:sys-lte-1800 skos:definition "Système radio LTE 1800."@fr .
+skt:sys-lte-2100 skos:definition "Système radio LTE 2100."@fr .
+skt:sys-lte-2600 skos:definition "Système radio LTE 2600."@fr .
+skt:sys-5g-nr-700 skos:definition "Système radio 5G NR 700."@fr .
+skt:sys-5g-nr-2100 skos:definition "Système radio 5G NR 2100."@fr .
+skt:sys-5g-nr-3500 skos:definition "Système radio 5G NR 3500."@fr .
+skt:sys-umts-2100 skos:definition "Système radio UMTS 2100."@fr .
+skt:cours-eau skos:definition "Type de zone ou de protection : Cours d'eau protégé."@fr .
+skt:element-patrimoine-local skos:definition "Type de zone ou de protection : Élément de patrimoine local."@fr .
+skt:bande-de-regle skos:definition "Type de zone ou de protection : Bande de règlement."@fr .

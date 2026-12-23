@@ -1,0 +1,599 @@
+@prefix ant:  <https://kersalous.bzh/ontology/antenne#> .
+@prefix dos:  <https://kersalous.bzh/dossier/> .
+@prefix skt:  <https://kersalous.bzh/taxonomie/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sm:   <https://ster.dev/ns/map#> .
+@prefix src:  <https://kersalous.bzh/provenance/> .
+@prefix note: <https://example.org/ontology/kai-internal-knowledge#> .
+
+# ═══════════════════════════════════════════════════════════════
+#  PIÈCES DE LA DP 029 174 26 00139 ET SIMULATION D'EXPOSITION
+#  Lues le 2026-12-09 sur 23 photographies WhatsApp (sources/dp-00139/,
+#  sources/simulation-exposition/). Fichier additif : les entités qu'il
+#  complète sont corrigées sur place (dp-29174-26-00139, ev-decision,
+#  delai-retrait, moyen-numero-panneau, moyen-delai-dim, act-registre-dp) ou
+#  portent une note « Mise à jour du 2026-12-09 ».
+# ═══════════════════════════════════════════════════════════════
+
+# ── Provenance ────────────────────────────────────────────────
+
+src:photos-dp-2026-12-09 a owl:NamedIndividual, src:DocumentSource ;
+    rdfs:label "Photographies des pièces de la DP 00139, de l'avis Enedis et de la simulation d'exposition (2026-12-09)"@fr ;
+    prov:generatedAtTime "2026-12-09"^^xsd:date ;
+    src:sauvegardeLocale "sources/dp-00139/ (16 clichés) et sources/simulation-exposition/ (7 clichés) ; empreintes dans sources/SHA256SUMS" ;
+    dcterms:creator src:utilisateur ;
+    src:niveauDePreuve src:primaire ;
+    note:note "Photographies de pages papier prises à plat ou en biais, parfois tournées de 90°, noms de fichier WhatsApp du 2026-12-09 entre 13 h 06 et 13 h 07 (date de réception, pas de prise de vue). Lues une à une par l'assistant. Les pièces PFI et Bouygues sont des documents de parties intéressées : elles disent ce que l'opérateur déclare. L'arrêté et l'avis Enedis sont des pièces administratives. Cotes lues sur des photographies : à relire sur les originaux. Sont absentes : la page 2 sur 2 de l'arrêté, les pages 2 et 6 à 18 du cerfa, DP5 à DP8, les cartes de champ de la simulation." .
+
+src:arrete-dp-00139 a owl:NamedIndividual, src:Source ;
+    rdfs:label "Arrêté de non-opposition à la DP 029 174 26 00139 (page 1 sur 2)"@fr ;
+    prov:generatedAtTime "2026-12-09"^^xsd:date ;
+    src:niveauDePreuve src:primaire ;
+    note:note "Lu en entier sur la page 1. Tampon de la mairie « 30 SEP. 2026 » en tête. Page 2 non photographiée : la date de l'arrêté, la signature et les mentions de recours n'ont pas été lues." .
+
+src:avis-enedis-2026-09-21 a owl:NamedIndividual, src:Source ;
+    rdfs:label "Réponse d'Enedis du 21 septembre 2026 sur la DP 00139"@fr ;
+    prov:generatedAtTime "2026-12-09"^^xsd:date ; dcterms:date "2026-09-21"^^xsd:date ;
+    src:niveauDePreuve src:primaire ;
+    note:note "Lettre d'une page (1/1) d'Enedis, Accueil Raccordement – Pôle Urbanisme, Saint-Brieuc, adressée au SIADS du Pays Bigouden. L'interlocutrice est un agent d'Enedis ; son nom n'est pas repris." .
+
+src:dp-pieces-pfi a owl:NamedIndividual, src:DocumentSource ;
+    rdfs:label "Pièces graphiques et cerfa de la DP 00139 (Phoenix France Infrastructures)"@fr ;
+    prov:generatedAtTime "2026-12-09"^^xsd:date ; dcterms:date "2026-08-07"^^xsd:date ;
+    dcterms:creator src:phoenix-france-source ;
+    src:niveauDePreuve src:primaire ;
+    note:note "Plans établis par SPIE CityNetworks (indice 0.1 du 2026-08-07) sous la référence ENB FR-BR-2101/T18D84, planches numérotées 081 à 086 ; cerfa 16702*02. Pièces de l'opérateur de pylônes : elles disent ce qu'il déclare construire, jamais ce qui est conforme." .
+
+src:phoenix-france-source a owl:NamedIndividual, src:Source ;
+    rdfs:label "Phoenix France Infrastructures (pièces déposées en mairie)"@fr ;
+    src:niveauDePreuve src:primaire .
+
+src:simulation-bouygues a owl:NamedIndividual, src:DocumentSource ;
+    rdfs:label "Simulation d'exposition de Bouygues Telecom pour le site de Kerfilin (7 pages photographiées)"@fr ;
+    prov:generatedAtTime "2026-12-09"^^xsd:date ;
+    dcterms:creator src:bouygues-telecom-source ;
+    src:niveauDePreuve src:primaire ;
+    note:note "Document non daté sur les pages photographiées, paginé (pages 7 et 8 lues). Source intéressée. Les cartes de champ, qui suivent la légende de couleurs, ne sont pas photographiées." .
+
+src:act-lecture-photos-2026-12-09 a owl:NamedIndividual, prov:Activity ;
+    rdfs:label "Lecture des photographies de la DP 00139 et de la simulation d'exposition"@fr ;
+    prov:used src:photos-dp-2026-12-09, src:arrete-dp-00139, src:avis-enedis-2026-09-21, src:dp-pieces-pfi, src:simulation-bouygues ;
+    prov:wasAssociatedWith src:claude ;
+    prov:endedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Lecture visuelle de chaque cliché ; contrôle de la lecture du tableau d'antennes par agrandissement ; rapprochement avec les entités déjà au graphe (DP 00122, panneau, diaporama du 22 octobre, dossier d'information du 2 juillet)." .
+
+# ── Acteurs ───────────────────────────────────────────────────
+
+dos:role-consulte a owl:NamedIndividual, ant:Role ; rdfs:label "Service ou gestionnaire consulté"@fr .
+
+dos:siads-pays-bigouden a owl:NamedIndividual, ant:Administration ;
+    rdfs:label "SIADS du Pays Bigouden (service instructeur, Pont-l'Abbé)"@fr ;
+    ant:aRole dos:role-consulte ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "14 rue Charles Le Bastard, 29120 Pont-l'Abbé. Destinataire de la réponse d'Enedis : c'est lui qui a saisi le gestionnaire de réseau, donc **très probablement le service qui instruit les déclarations préalables pour Plonéour-Lanvern**, la commune décidant par arrêté du maire. Déduction à partir de la lettre, à confirmer. À interroger pour la date de dépôt exacte, l'état de la DP 00122 et la transmission de l'arrêté." .
+
+dos:enedis a owl:NamedIndividual, ant:Entreprise ;
+    rdfs:label "Enedis (accueil raccordement, pôle urbanisme, Bretagne)"@fr ;
+    ant:aRole dos:role-consulte ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Gestionnaire du réseau public de distribution d'électricité. Service d'Enedis basé à Saint-Brieuc. A rendu un avis indicatif le 2026-09-21 (`dos:doc-avis-enedis`). Le plan de masse de la DP prévoit un « coffret Enedis à installer » en limite de parcelle, côté route." .
+
+dos:spie-citynetworks a owl:NamedIndividual, ant:Entreprise ;
+    rdfs:label "SPIE CityNetworks (entreprise responsable des plans)"@fr ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Nommée au cartouche de chaque plan de la DP (colonne « entreprise responsable du plan »), avec le dessinateur « QCH », indice 0.1 du 2026-08-07." .
+
+# ── La DP 00139 : de l'hypothèse au fait ──────────────────────
+
+dos:dp-29174-26-00139 ant:pieceDuDossier dos:doc-cerfa-dp-00139, dos:doc-dp1-situation, dos:doc-dp1-cadastre, dos:doc-dp2-masse-existant, dos:doc-dp2-masse-projete, dos:doc-dp3-coupe-existant, dos:doc-dp3-coupe-projetee, dos:doc-dp4-equipements, dos:doc-avis-enedis, dos:doc-arrete-dp-00139 ;
+    ant:consulte dos:enedis ;
+    ant:instruitePar dos:siads-pays-bigouden .
+
+dos:ev-depot-00139 a owl:NamedIndividual, ant:Evenement ;
+    rdfs:label "Dépôt de la DP 00139 : 9 septembre 2026 (selon l'arrêté)"@fr ;
+    ant:dateEvenement "2026-09-09"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00139 ; ant:prouvePar dos:doc-arrete-dp-00139, dos:doc-cerfa-dp-00139 ;
+    prov:wasDerivedFrom src:arrete-dp-00139, src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "L'arrêté écrit « date de dépôt : 09/09/2026 ». **Le cadre « reçue à la mairie » du cerfa porte une date manuscrite qui se lit « 03/09/2026 »** (écriture ronde, le 3 pourrait être un 8), sous le cachet de la mairie. Écart à lever auprès du service instructeur : la date de réception fixe le point de départ du délai d'instruction. Dans les deux cas le dépôt précède la fin de la consultation du dossier d'information (2026-09-11) et le courrier du maire du 9 septembre ne pouvait pas encore avoir été suivi d'effet : **ce n'est pas la demande « renouvelée après la consultation » que le maire réclamait**. Remplace l'estimation du 18 septembre faite le 2026-12-02." .
+
+dos:ev-reception-cerfa-00139 a owl:NamedIndividual, ant:Evenement ;
+    rdfs:label "Réception en mairie du cerfa de la DP 00139 : « 03/09/2026 » (manuscrit, lecture incertaine)"@fr ;
+    ant:dateEvenement "2026-09-03"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00139 ; ant:prouvePar dos:doc-cerfa-dp-00139 ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Lecture de l'écriture manuscrite de la mairie sur la page 1 du cerfa. Entité conservée à part de `dos:ev-depot-00139` parce que les deux dates diffèrent ; à supprimer si le service instructeur confirme le 9 septembre." .
+
+dos:ev-avis-enedis a owl:NamedIndividual, ant:Evenement ;
+    rdfs:label "Avis indicatif d'Enedis sur le raccordement de la DP 00139"@fr ;
+    ant:dateEvenement "2026-09-21"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00139 ; ant:prouvePar dos:doc-avis-enedis ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Enedis a instruit « sans disposer de la puissance de raccordement nécessitée par le projet » et retenu **l'hypothèse de 36 kVA triphasé**. Conclusion : le raccordement au réseau public de distribution **nécessite un branchement** (et non une extension). Réponse « à titre indicatif », révisable si les servitudes de passage éventuellement nécessaires ne sont pas obtenues, si les autorisations ou prescriptions administratives ne le sont pas, si le réseau évolue ou si la demande du pétitionnaire change (puissance, situation)." .
+
+dos:delai-instruction-00139 a owl:NamedIndividual, ant:Delai ;
+    rdfs:label "Délai d'instruction de la DP 00139 (1 mois)"@fr ; ant:duree "1 mois" ;
+    ant:debuteLe "2026-09-09"^^xsd:date ; ant:expireLe "2026-10-09"^^xsd:date ;
+    ant:declenchePar dos:ev-depot-00139 ;
+    prov:wasDerivedFrom src:arrete-dp-00139 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Le maire a décidé en 20 jours (9 → 29 ou 30 septembre), donc dans le délai ; la décision est **expresse**, non tacite. Pas de demande de pièces complémentaires visée sur la page 1 de l'arrêté. L'avis d'Enedis (21 septembre) est antérieur de huit jours à l'arrêté." .
+
+# ── Documents ────────────────────────────────────────────────
+
+dos:doc-arrete-dp-00139 a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Arrêté de non-opposition à la DP 029 174 26 00139 (page 1 sur 2)"@fr ;
+    ant:natureDocument skt:doc-decision ;
+    ant:datePublication "2026-09-30"^^xsd:date ;
+    ant:urlSource "sources/dp-00139/arrete-dp-00139-p1sur2.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:arrete-dp-00139 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note """**Décision attaquable, expresse.** Commune de Plonéour-Lanvern, « arrêté de non-opposition à une déclaration préalable ». Tampon « 30 SEP. 2026 » (le panneau d'affichage portait « délivrance 29/09/2026 » : écart d'un jour à lever, la page 2 donnera la date).
+**Demandeur** : SAS Phoenix France Infrastructures, représentée par Timothy Culver, 76 rue des Français Libres, Nantes. **Objet** : « installation d'une antenne relais, d'une armoire technique et d'une clôture de sécurité ». **Terrain** : Kerfilin, parcelle YX 26, 3 440 m². **Surface de plancher créée : 1,44 m².** Déposée le 09/09/2026.
+**Visas** : article L.332-15 du code de l'urbanisme ; PLU approuvé le 01/02/2022, modifié et révisé le 05/03/2026, « dispositions afférentes à la **zone A** » ; avis ENEDIS du 21/09/2026 annexé. Aucun autre service n'est visé (ni architecte des bâtiments de France, ni chambre d'agriculture, ni service d'incendie), et l'arrêté ne mentionne ni la DP 00122 ni la consultation du dossier d'information.
+**Article 1** : non-opposition « sous réserve de respecter les prescriptions mentionnées à l'article 2 ». **Article 2** : la réalisation et le financement des travaux propres à la construction (accès à la voie publique, eau, gaz, électricité, assainissement) sont à la charge du constructeur, dans les limites de l'article L.332-15. **Aucune prescription de fond** (hauteur, clôture, plantations, recul).
+**Non lu** : page 2 sur 2 (date, signataire, voies et délais de recours, mention des droits des tiers).""" .
+
+dos:doc-avis-enedis a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Réponse d'Enedis du 21 septembre 2026 (DP 0291742600139)"@fr ;
+    ant:natureDocument skt:doc-correspondance ;
+    ant:datePublication "2026-09-21"^^xsd:date ;
+    ant:urlSource "sources/dp-00139/avis-enedis-2026-09-21.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "« Réponse concernant l'instruction d'une autorisation d'urbanisme », Saint-Brieuc, 21/09/2026, au SIADS du Pays Bigouden. Parcelle : Kerfilin, section YX, n° 0026 ; demandeur : Phoenix France Infrastructures. Branchement nécessaire sur l'hypothèse de 36 kVA triphasé. **Annexée à l'arrêté** d'après ses visas. Le cerfa déclare pour sa part « TRI 15 kVA » (`dos:m-puissance-cerfa`)." .
+
+dos:doc-cerfa-dp-00139 a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Cerfa 16702*02 de la DP 00139 (pages 1, 3, 4 et 5 sur 18)"@fr ;
+    ant:natureDocument skt:doc-urbanisme ;
+    ant:urlSource "sources/dp-00139/cerfa-p01-recepisse.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note """Formulaire « déclaration préalable, constructions et travaux non soumis à permis de construire ». Numéro de dossier manuscrit **DP 029 174 26 00139** dans le cadre de la mairie ; réception manuscrite « 03/09/2026 » ; cachet de la mairie ; cases « architecte des bâtiments de France » et « parc national » **non cochées**.
+**Terrain (section 3)** : lieu-dit Kerfilin, Plonéour-Lanvern 29720 ; préfixe 000, section YX, n° 26, 3 440 m². Situation juridique (certificat d'urbanisme, lotissement, ZAC, association foncière urbaine, projet urbain partenarial) : **« je ne sais pas » coché cinq fois**, signe que le demandeur n'a pas vérifié les servitudes du terrain.
+**Travaux (section 4)** : nouvelle construction et clôture. Description : « pylône treillis de **30,00 m** de hauteur, gris galva, supportant une antenne parabolique et **6 antennes** d'émission-réception » ; zone technique au pied du pylône sur dalle béton affleurante, délimitée par une clôture grillagée vert RAL 6005 de 2 m, **pouvant accueillir 2 opérateurs supplémentaires, chacun avec son accès privatif et son portillon** ; 2 armoires techniques et un coffret énergie gris RAL 7035. Logements créés : 0.
+**Destination (4.2)** : case « **ouvrage spécial** » cochée, au titre des constructions au bénéfice d'un service public ou d'intérêt collectif. **Puissance (4.2.1)** : « **TRI 15 kVA** » (champ prévu pour les puissances supérieures à 12 kVA monophasé ou 36 kVA triphasé).
+**Non lu** : pages 2, 6 à 18 (identité du déclarant, qualité pour déposer, emprise au sol, bordereau des pièces, engagement).""" .
+
+dos:doc-dp1-situation a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP1 — plan de situation au 1/2000 (planche 081)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp1-plan-de-situation-081.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Zone d'implantation « Section YX Parcelle 0026 Commune POUENOUR-LANVEN (29720) » (coquille du plan), **X 106 077, Y 2 340 312, Z 26 m**, mêmes coordonnées que le dossier d'information. Deux « accès site » fléchés : par la route de Kerfilin et par un chemin venant du nord. **La limite communale** (pointillé rouge) passe à l'ouest de la parcelle ; voir `dos:m-dp2-limite-communale`." .
+
+dos:doc-dp1-cadastre a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP1 — plan cadastral et situation (extrait DGFiP, plan de situation, vue aérienne)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp1-plan-cadastral-et-situation.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Trois vues : extrait du plan cadastral (section YX, feuille 000 YX 01, échelle d'origine 1/2000) avec un cercle orange autour de la parcelle 26 et le « futur projet — pylône treillis » dessiné à l'angle sud-est de la parcelle, au bord de la route ; plan de situation avec le hameau de Kerenval et le lieu-dit Kereon Vras ; vue aérienne (échelle 1/2 024). Parcelles voisines lisibles : 27, 243, 112. Date d'édition du plan cadastral peu lisible (août 2026)." .
+
+dos:doc-dp2-masse-existant a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP2 — plan de masse existant au 1/500 (planche 082)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp2-plan-de-masse-existant-082.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Parcelles 0026 (terrain), 0027 (au nord), 0106 (à l'est, de l'autre côté du chemin), 0001 et 0002 (au sud, de l'autre côté de la route de Kerfilin). Limite communale en pointillé rouge à l'ouest. Tout le terrain est un champ (aucun bâtiment, aucun arbre ni haie dessiné sur ce plan)." .
+
+dos:doc-dp2-masse-projete a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP2 — plan de masse projeté au 1/500 et au 1/150 (planche 083)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp2-plan-de-masse-projete-1-150-083.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note """**Pièce clé pour les reculs.** Enceinte clôturée de **9,15 m × 5,40 m** contre le bord de la route de Kerfilin, avec « 1 clôture grillagée Ht 2,00 m, 1 portillon », « pylône treillis Ht 30,00 m, gris galvanisé », « 1 coffret Enedis à installer » en limite de parcelle. Le pylône (triangle) est dessiné dans l'enceinte avec les secteurs des trois azimuts. **La clôture longe la limite de parcelle côté route à moins d'un mètre sur le dessin** (`dos:m-recul-enceinte-dp`).
+Cotes lues au 1/500 : 95,95 m et 102,25 m (de l'enceinte à la limite communale, voir `dos:m-dp2-limite-communale`), 24,3 m (de l'enceinte à l'angle de parcelle au croisement des chemins). Cotes lues au 1/150 : 10,26 m et 8,72 m (de l'enceinte à un trait noir épais tracé en bordure du chemin, sans légende : à identifier). **Aucun tracé de raccordement électrique ni de piste d'accès sur le terrain n'est dessiné** (seuls le coffret Enedis et les flèches « accès site » du plan DP1).""" .
+
+dos:doc-dp3-coupe-existant a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP3 — vue en coupe existante au 1/200 (planche 084)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp3-coupe-existant-084.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Terrain naturel à **26,00 m NGF**, parfaitement plat sur la coupe ; parcelle 0026, route de Kerfilin entre deux limites de parcelle, parcelle 0106 de l'autre côté. Aucun talus ni haie figuré. Deux clichés (`dp3-coupe-existant-084.jpeg` et `-bis`)." .
+
+dos:doc-dp3-coupe-projetee a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP3 — vue en coupe projetée au 1/200 (planche 085)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp3-coupe-projetee-085.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Cotes : pylône treillis **Ht 30,00 m** (56,00 NGF) ; antennes 3G/4G HMA 28,60 m (54,60 NGF) et 29,60 m (55,60 NGF) ; faisceau hertzien HMA 30,50 m (56,50 NGF) ; **hauteur sommitale 32,00 m (58,00 NGF)**. « 6 antennes Bouygues Telecom à installer, AZ 290°/110°/200°, HMA 28,60 m / 29,60 m », « 1 antenne parabolique », « 15 équipements techniques Bouygues Telecom à installer », équipements au sol sur une dalle de 2,00 m × 1,00 m avec coffret Enedis, clôture grillagée RAL 6005 de 2,00 m avec portillon, **massif béton 5,40 m × 5,40 m**. Cote horizontale : 3,75 m (zone technique) + 5,40 m (massif) = 9,15 m. Voir `dos:m-dp3-hauteurs`." .
+
+dos:doc-dp4-equipements a owl:NamedIndividual, ant:Document ;
+    rdfs:label "DP4 — armoires techniques et unités radio (planche 086)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/dp-00139/dp4-equipements-086.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Armoire à deux compartiments superposés (face, profil, dessus) et trois modèles d'unités radio : RRU 5502N (1800/2100 MHz), RRU 5301 (1400/2600 MHz), RRU 5519 (700-800-900 MHz). Voir `dos:equip-armoires`, `dos:equip-rru-5502n`, `dos:equip-rru-5301`, `dos:equip-rru-5519`. Titre du cartouche « vue en coupe projetée », repris par erreur de la planche DP3." .
+
+dos:doc-simulation-exposition a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Simulation d'exposition de Bouygues Telecom — site de Kerfilin (pages 1 à 3, 7, 8 et légende)"@fr ;
+    ant:natureDocument skt:doc-plan ;
+    ant:urlSource "sources/simulation-exposition/p07-caracteristiques-antennes.jpeg"^^xsd:anyURI ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note """**Comble en partie la lacune relevée le 2026-12-02** : le diaporama du 22 octobre ne contenait aucune simulation propre au site. Le document comprend : (1) synthèse des résultats ; (2) description du projet (coordonnées Lambert II étendu X 106 077, Y 2 340 312 ; altitude **25 m** ; adresse « LIEU-DIT KERFILIN 29720 PLONEOUR-LANVERN » ; 6 antennes, directives, 4G/5G, fixes et orientables, azimuts 290°/110°/200°, bandes 700, 800, 1800, 2600 en 4G et 2100, 3500 en 5G) ; (3) plan de situation sur fond Bing Maps, rayon de 100 m, point rouge et trois flèches d'azimut ; (4) caractéristiques de l'installation (p. 7) ; (5) résultats et hypothèses de calcul (p. 7-8) ; légende des couleurs des cartes.
+**Hypothèses de calcul (p. 8)** : réduction pour les antennes à faisceaux fixes (facteur de réduction de 2014 de l'ANFR), facteur de réduction sur 6 minutes pour les antennes orientables (balayage pendant 4,4 % du temps), facteur de duplexage TDD pour la bande 3,4-3,8 GHz, abaissement forfaitaire dû au vitrage et à l'angle d'incidence, abaissement propre aux toits. La note mentionne les mesures ANFR : sans trafic, l'exposition 5G est inférieure à 0,5 V/m. Simulation « en zone urbaine » à la résolution de 2 m, niveaux « majorants de l'exposition simulée en intérieur » : formulations de gabarit, le site est rural.
+**Limites** : date et auteur non lus ; niveaux donnés **à 1,50 m du sol seulement** ; aucun total fixes + orientables (la note précise que la somme arithmétique n'est pas la bonne approche) ; aucune carte photographiée.""" .
+
+# ── Ouvrages et équipements (DP3, DP4) ────────────────────────
+
+dos:equip-armoires a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Armoire technique à deux compartiments (2 armoires superposées)"@fr ;
+    ant:dimensionsM "0,70 × 0,73 × 1,86" ; ant:hauteur 1.86 ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP4 : deux compartiments de 0,83 m de haut sur un socle de 0,20 m (1,86 m au total), 0,70 m de large, 0,73 m de profondeur : emprise de 0,51 m². Le cerfa parle de « 2 armoires techniques » : deux compartiments ou deux armoires, la planche DP4 n'en dessine qu'un bloc. Coloris gris RAL 7035 selon le cerfa. Rapprocher de la **surface de plancher de 1,44 m²** déclarée (non expliquée par les cotes lues : 2 × 0,51 = 1,02 m²)." .
+
+dos:equip-coffret-energie a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Coffret énergie et coffret Enedis (gris RAL 7035)"@fr ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP2 : « 1 coffret Enedis à installer », dessiné en limite de parcelle côté route, en dehors de la clôture à l'ouest de l'enceinte (petit rectangle vert) ; DP3 : coffret Enedis près de la dalle des équipements. Cotes non lues." .
+
+dos:equip-parabole a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Antenne parabolique Bouygues Telecom (faisceau hertzien), HMA 30,50 m"@fr ;
+    ant:hauteur 30.5 ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP3 : « HMA FH 30,50 m » (56,50 NGF), au-dessus des antennes. Le site sera donc relié par radio à un autre site, non nommé (voir `dos:act-candidats-site`)." .
+
+dos:equip-rru-5502n a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Unité radio RRU 5502N (1800/2100 MHz)"@fr ;
+    ant:referenceMateriel "RRU 5502N" ; ant:bandesMHz "1800-2100" ; ant:dimensionsM "0,36 × 0,14 × 0,48" ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP4. Quantité non précisée ; la coupe DP3 compte 15 équipements techniques en tête de pylône pour trois modèles d'unités." .
+
+dos:equip-rru-5301 a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Unité radio RRU 5301 (1400/2600 MHz)"@fr ;
+    ant:referenceMateriel "RRU 5301" ; ant:bandesMHz "1400-2600" ; ant:dimensionsM "0,30 × 0,10 × 0,40" ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP4. **La bande 1400 MHz n'apparaît ni dans les bandes déployées de la simulation (700, 800, 1800, 2600, 2100, 3500) ni dans le dossier d'information.** Une unité capable d'émettre en 1400 MHz n'est pas une émission déclarée ; question à poser (matériel bi-bande dont une bande resterait inutilisée ?)." .
+
+dos:equip-rru-5519 a owl:NamedIndividual, ant:EquipementTechnique ;
+    rdfs:label "Unité radio RRU 5519 (700-800-900 MHz)"@fr ;
+    ant:referenceMateriel "RRU 5519" ; ant:bandesMHz "700-800-900" ; ant:dimensionsM "0,36 × 0,14 × 0,48" ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "DP4. **La bande 900 MHz n'est pas non plus déclarée** dans la simulation ; elle est celle de la 2G/3G que l'opérateur annonce éteindre. Même question que pour `dos:equip-rru-5301`." .
+
+dos:ouvrage-enceinte-technique a owl:NamedIndividual, ant:Ouvrage ;
+    rdfs:label "Enceinte clôturée de la zone technique 9,15 m × 5,40 m (49,4 m²)"@fr ;
+    ant:empriseAuSol 49.41 ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Cotes du plan DP2 (1/150) et de la coupe DP3 (3,75 m + 5,40 m). Surface de l'enceinte : 9,15 × 5,40 = 49,41 m² (calcul de l'assistant), dans laquelle se trouvent le massif du pylône (29,16 m²), la dalle des équipements (2 m²) et les armoires. Ce n'est pas une emprise au sol bâtie, mais c'est l'emprise de l'installation : à comparer aux 20 m² du seuil (`dos:moyen-seuil-pc`). La largeur de 5,40 m de l'enceinte est celle du massif : le massif touche la clôture sur ses côtés." .
+
+dos:projet-pylone ant:comprendOuvrage dos:ouvrage-enceinte-technique, dos:equip-armoires, dos:equip-coffret-energie, dos:equip-parabole, dos:equip-rru-5502n, dos:equip-rru-5301, dos:equip-rru-5519 .
+
+# ── Configuration radio (simulation p. 7) ─────────────────────
+
+dos:cfg-lte-700 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration LTE 700 — 31,6 W, 15,6 dBi, tilt 6°, 28,6 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-lte-700 ;
+    ant:bandeMHz 700 ; ant:puissanceEntreeW 31.6 ; ant:gainDbi 15.6 ; ant:tiltDegres 6 ; ant:hauteurMilieuAntenne 28.6 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime .
+
+dos:cfg-lte-800 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration LTE 800 — 31,6 W, 16 dBi, tilt 6°, 28,6 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-lte-800 ;
+    ant:bandeMHz 800 ; ant:puissanceEntreeW 31.6 ; ant:gainDbi 16 ; ant:tiltDegres 6 ; ant:hauteurMilieuAntenne 28.6 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime .
+
+dos:cfg-lte-1800 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration LTE 1800 — 123 W, 17,3 dBi, tilt 3°, 28,6 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-lte-1800 ;
+    ant:bandeMHz 1800 ; ant:puissanceEntreeW 123 ; ant:gainDbi 17.3 ; ant:tiltDegres 3 ; ant:hauteurMilieuAntenne 28.6 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime .
+
+dos:cfg-lte-2600 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration LTE 2600 — 63,1 W, 18,1 dBi, tilt 3°, 28,6 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-lte-2600 ;
+    ant:bandeMHz 2600 ; ant:puissanceEntreeW 63.1 ; ant:gainDbi 18.1 ; ant:tiltDegres 3 ; ant:hauteurMilieuAntenne 28.6 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime .
+
+dos:cfg-nr-2100 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration 5G NR 2100 — 93,3 W, 17,6 dBi, tilt 3°, 28,6 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-5g-nr-2100 ;
+    ant:bandeMHz 2100 ; ant:puissanceEntreeW 93.3 ; ant:gainDbi 17.6 ; ant:tiltDegres 3 ; ant:hauteurMilieuAntenne 28.6 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Classée « 5G » dans le tableau de la simulation. Le dossier d'information du 2 juillet parle d'une bande « 4G/5G à 2 100 MHz » (`dos:station-projetee-kersalous`) : la station garde les deux systèmes à 2 100 MHz." .
+
+dos:cfg-nr-3500 a owl:NamedIndividual, ant:ConfigurationRadio ;
+    rdfs:label "Configuration 5G NR 3500 — 158,5 W, 24,97 dBi, tilt 0°, 29,55 m"@fr ;
+    ant:configurationDe dos:station-projetee-kersalous ; ant:systemeConfigure skt:sys-5g-nr-3500 ;
+    ant:bandeMHz 3500 ; ant:puissanceEntreeW 158.5 ; ant:gainDbi 24.97 ; ant:tiltDegres 0 ; ant:hauteurMilieuAntenne 29.55 ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "**Comble le tableau « quasi vide » des antennes 5G orientables du dossier d'information.** Puissance la plus élevée et gain le plus fort du site, hauteur 29,55 m (la coupe DP3 écrit 29,60 m). C'est l'antenne à faisceaux orientables dont l'exposition est conditionnée par le trafic (facteur de 4,4 % du temps de la page 8)." .
+
+dos:station-projetee-kersalous ant:systemeRadio skt:sys-5g-nr-3500 ;
+    note:note "**Mise à jour du 2026-12-09.** La simulation d'exposition (p. 7) et la description du projet donnent les bandes déployées : 4G 700, 800, 1800, 2600 MHz et 5G 2100, 3500 MHz, avec les mêmes paramètres sur les trois azimuts (290°, 110°, 200°) ; voir les configurations `dos:cfg-*`. La 5G NR 3500 est ajoutée aux systèmes de la station. Le matériel de la planche DP4 (RRU 1400 et 900 MHz) dépasse cette liste." .
+
+# ── Mesures ──────────────────────────────────────────────────
+
+dos:m-dp3-hauteurs a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Hauteurs de la DP : pylône 30,00 m, sommet 32,00 m (terrain à 26,00 m NGF)"@fr ;
+    ant:valeur 32 ; ant:unite "m" ;
+    ant:methode "Lecture de la coupe DP3 (planche 085) : pylône 30,00 m (56,00 NGF), HMA antennes 28,60 et 29,60 m (54,60 et 55,60 NGF), HMA faisceau hertzien 30,50 m (56,50 NGF), hauteur sommitale 32,00 m (58,00 NGF). Contrôle : 58,00 − 26,00 = 32,00 m ; 56,00 − 26,00 = 30,00 m." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "**Les pièces d'un même projet donnent trois hauteurs sommitales** : 30 m (panneau, avis de dépôt, texte du cerfa), **32,00 m (plan DP3 de la DP)**, 32,65 m (dossier d'information et diaporama, avec un pylône de 30,25 m). La DP est cohérente en elle-même (les cotes NGF s'accordent avec le terrain à 26,00 m) mais contredit le dossier d'information de 0,65 m. Altitude du terrain : 26,00 m NGF sur la DP, **25 m** sur la simulation d'exposition. Le cerfa décrit « un pylône de 30,00 m » alors que sa propre coupe montre 2 m de plus en tête." .
+
+dos:m-capacite-operateurs a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Zone technique prévue pour 3 opérateurs (Bouygues Telecom + 2 supplémentaires)"@fr ;
+    ant:valeur 3 ; ant:unite "opérateurs" ;
+    ant:methode "Texte du cerfa, section 4.1 : « Cette zone technique pourra accueillir 2 opérateurs supplémentaires, chacun disposant de son propre accès privatif avec portillon dédié »." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Le pylône et la zone technique sont conçus pour être partagés par trois opérateurs, alors que le plan de masse ne dessine qu'un portillon et que la simulation d'exposition ne traite que Bouygues Telecom : **l'exposition cumulée des opérateurs supplémentaires n'est pas étudiée**. À rapprocher de `ant:nombreOperateurs 1` du support et de la mutualisation invoquée par l'opérateur (`dos:m-mutualisation-ran-sharing`). Ne répond pas à la justification de non-partage de supports existants." .
+
+dos:m-recul-enceinte-dp a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Recul de l'enceinte à la limite de parcelle côté route : moins de 1 m sur le plan DP2"@fr ;
+    ant:valeur 1 ; ant:unite "m (majorant)" ;
+    ant:methode "Plan DP2 au 1/150 (planche 083) : l'enceinte de 9,15 × 5,40 m est tracée parallèlement au trait « limite de parcelle » qui borde la route, à une distance de quelques millimètres au dessin, soit entre 0 et 1 m à l'échelle (échelle graphique : 5 m pour environ 160 pixels sur le cliché). Lecture graphique sur photographie, non cotée par le plan." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "**Remplace avantageusement l'estimation de 1,7 m** de `dos:m-recul-massif` (tirée du diaporama) : le plan de la DP elle-même place l'enceinte, donc le massif dont la largeur est celle de l'enceinte, contre la limite côté route. Les règles du PLU sont de 5 m par rapport aux voies (`dos:plu-a-ii-1-b-voies`) et 3 m par rapport aux limites séparatives (`dos:plu-a-ii-1-c-limites`) : l'écart est net **si** l'exemption de l'article 9 (ouvrages nécessaires aux réseaux existants) ne joue pas. Aucune cote de recul n'est portée sur le plan : **à mesurer sur l'original au 1/150**, ou à faire constater." .
+
+dos:m-dp2-limite-communale a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Distance de l'enceinte à la limite communale : 96 à 102 m (cotes du plan DP2)"@fr ;
+    ant:valeur 95.95 ; ant:unite "m" ;
+    ant:methode "Plan DP2 projeté au 1/500 : deux cotes de 95,95 m (le long de la route) et 102,25 m (le long de la limite de parcelle nord) entre l'enceinte et le pointillé rouge de la limite communale, tracé à l'ouest. Lecture sur photographie tournée de 90° ; la légende « limite communale » est écrite sur le plan DP1." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Concorde avec les 106 m jusqu'à la zone Ub de Saint-Jean-Trolimon (`dos:m-dist-pylone-ub`). **Le projet est à une centaine de mètres de la commune voisine**, qui n'est pas consultée sur la DP. Soutient l'intérêt à agir éventuel de Saint-Jean-Trolimon et de ses habitants (hypothèse à faire valider par un avocat). Le côté de la limite est supposé être Saint-Jean-Trolimon, ce que ni la DP ni le graphe ne nomment." .
+
+dos:m-surface-plancher-dp a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Surface de plancher créée déclarée : 1,44 m²"@fr ;
+    ant:valeur 1.44 ; ant:unite "m²" ;
+    ant:methode "Arrêté de non-opposition (objet de la déclaration, « pour une surface de plancher créée de 1,44 m² » répété dans le considérant)." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:arrete-dp-00139 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Chiffre de l'opérateur repris par l'arrêté ; **la case laissée vide sur le panneau et l'avis de dépôt est donc renseignée dans la décision**. Il est très inférieur au seuil de 20 m², mais le seuil vise aussi l'emprise au sol, où le massif de 29,16 m² compte selon la lecture retenue (`dos:moyen-seuil-pc`). Aucune emprise au sol n'est mentionnée sur les pages lues." .
+
+dos:m-puissance-cerfa a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Puissance électrique déclarée au cerfa : triphasé 15 kVA"@fr ;
+    ant:valeur 15 ; ant:unite "kVA" ;
+    ant:methode "Cerfa 16702*02, section 4.2.1, champ « si votre projet nécessite une puissance supérieure à 12 kVA monophasé (ou 36 kVA triphasé), indiquez la puissance » : « TRI 15 kVA »." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Enedis écrit pourtant avoir instruit **sans connaître la puissance** et sur l'hypothèse de 36 kVA triphasé (`dos:m-puissance-enedis`). Soit le cerfa n'a pas été transmis avec cette indication, soit Enedis ne l'a pas lue. Les deux valeurs conduisent à un branchement, mais l'avis est donné sur une base qui n'est pas celle du dossier." .
+
+dos:m-puissance-enedis a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Puissance retenue par Enedis par hypothèse : triphasé 36 kVA"@fr ;
+    ant:valeur 36 ; ant:unite "kVA" ;
+    ant:methode "Lettre d'Enedis du 2026-09-21 : « nous avons basé notre réponse sur l'hypothèse d'une puissance de raccordement de 36 kVA triphasé »." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime .
+
+dos:m-expo-fixes a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Exposition maximale simulée, antennes à faisceaux fixes : entre 0 et 1 V/m à 1,50 m (trois azimuts)"@fr ;
+    ant:valeur 1 ; ant:unite "V/m (borne haute de la classe)" ;
+    ant:niveauDeChamp skt:champ-0-1 ;
+    ant:methode "Simulation d'exposition de l'opérateur, synthèse : azimuts 290°, 110° et 200°, niveau maximal « entre 0 et 1 V/m », hauteur 1,5 m au-dessus du sol." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Résultat de l'opérateur, non contrôlé. Les valeurs limites réglementaires de référence sont de l'ordre de 36 à 61 V/m selon les bandes (à vérifier avant tout usage) ; le niveau simulé en est très éloigné." .
+
+dos:m-expo-orientables a owl:NamedIndividual, ant:Mesure ;
+    rdfs:label "Exposition maximale simulée, antennes à faisceaux orientables : 1 à 2 V/m à 290° et 200°, 0 à 1 V/m à 110°"@fr ;
+    ant:valeur 2 ; ant:unite "V/m (borne haute de la classe)" ;
+    ant:niveauDeChamp skt:champ-1-2 ;
+    ant:methode "Simulation d'exposition de l'opérateur, résultats des antennes à faisceaux orientables : azimut 290° entre 1 et 2 V/m, azimut 110° entre 0 et 1 V/m, azimut 200° entre 1 et 2 V/m, à 1,5 m du sol." ;
+    ant:porteSurObjet dos:projet-pylone ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ; prov:generatedAtTime "2026-12-09T00:00:00"^^xsd:dateTime ;
+    note:note "Les secteurs 290° et 200° sont les plus exposés. L'orientation des habitations n'est pas donnée dans les pages lues : **les cartes de champ, non photographiées, diraient jusqu'où s'étend la zone de 1 à 2 V/m** (`dos:act-cartes-simulation`). Aucun total fixes + orientables n'est publié. Le niveau est calculé à 1,5 m du sol : rien sur les étages." .
+
+# ── Échelle de couleurs de la simulation ──────────────────────
+
+skt:ChampElectrique a skos:ConceptScheme ;
+    rdfs:label "Classes de champ électrique de la légende des cartes d'exposition"@fr ;
+    skos:hasTopConcept skt:champ-0-1, skt:champ-1-2, skt:champ-2-3, skt:champ-3-4, skt:champ-4-5, skt:champ-5-6, skt:champ-6-7, skt:champ-7-8, skt:champ-8-9, skt:champ-gt-9 ;
+    note:note "Légende « Les couleurs affichées sur les cartes suivent le code couleur suivant », page photographiée de la simulation. Les couleurs sont lues sur une photographie." .
+
+skt:champ-0-1 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "0 à 1 V/m"@fr ; skos:prefLabel "0 à 1 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 0 ; ant:valeurMaxVm 1 ; sm:colour "#0b3a99" .
+skt:champ-1-2 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "1 à 2 V/m"@fr ; skos:prefLabel "1 à 2 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 1 ; ant:valeurMaxVm 2 ; sm:colour "#1d7fd6" .
+skt:champ-2-3 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "2 à 3 V/m"@fr ; skos:prefLabel "2 à 3 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 2 ; ant:valeurMaxVm 3 ; sm:colour "#2e9a3f" .
+skt:champ-3-4 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "3 à 4 V/m"@fr ; skos:prefLabel "3 à 4 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 3 ; ant:valeurMaxVm 4 ; sm:colour "#f2e600" .
+skt:champ-4-5 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "4 à 5 V/m"@fr ; skos:prefLabel "4 à 5 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 4 ; ant:valeurMaxVm 5 ; sm:colour "#e8a030" .
+skt:champ-5-6 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "5 à 6 V/m"@fr ; skos:prefLabel "5 à 6 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 5 ; ant:valeurMaxVm 6 ; sm:colour "#d96fa8" .
+skt:champ-6-7 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "6 à 7 V/m"@fr ; skos:prefLabel "6 à 7 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 6 ; ant:valeurMaxVm 7 ; sm:colour "#8e4a9e" .
+skt:champ-7-8 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "7 à 8 V/m"@fr ; skos:prefLabel "7 à 8 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 7 ; ant:valeurMaxVm 8 ; sm:colour "#7a1f7a" .
+skt:champ-8-9 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "8 à 9 V/m"@fr ; skos:prefLabel "8 à 9 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 8 ; ant:valeurMaxVm 9 ; sm:colour "#3a76b3" .
+skt:champ-gt-9 a skos:Concept, ant:NiveauDeChamp ; rdfs:label "Strictement supérieur à 9 V/m"@fr ; skos:prefLabel "Strictement supérieur à 9 V/m"@fr ; skos:inScheme skt:ChampElectrique ; skos:topConceptOf skt:ChampElectrique ; ant:valeurMinVm 9 ; sm:colour "#7a4a32" .
+
+# ── Moyens : mises à jour ─────────────────────────────────────
+
+dos:moyen-puissance-raccordement a owl:NamedIndividual, ant:MoyenJuridique ;
+    rdfs:label "Avis d'Enedis rendu sur une puissance supposée, différente de celle du cerfa"@fr ;
+    ant:fondementJuridique dos:art-l111-11 ;
+    ant:etayePar dos:doc-avis-enedis, dos:doc-cerfa-dp-00139 ;
+    ant:etayeParMesure dos:m-puissance-enedis, dos:m-puissance-cerfa ;
+    ant:viseProcedure dos:dp-29174-26-00139 ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21, src:dp-pieces-pfi ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ;
+    note:note "**Moyen faible, à ne pas placer en tête.** Faits : Enedis instruit « sans disposer de la puissance » et conclut, sur l'hypothèse de 36 kVA triphasé, qu'**un branchement suffit** ; le cerfa annonce 15 kVA triphasé ; la réponse est indicative et subordonnée aux servitudes de passage éventuelles ; aucun tracé de raccordement n'est dessiné au plan de masse. Un branchement ne suppose pas de travaux d'extension du réseau public : le raisonnement de L.111-11 (travaux non programmés) perd l'essentiel de sa force. Reste la servitude de passage : si le câble doit traverser une parcelle tierce, l'autorisation du propriétaire manque au dossier lu. Dans le corpus, les annulations fondées sur L.111-11 visent des extensions ou des délais inconnus." .
+
+dos:moyen-raccordement-electrique note:note "**Mise à jour du 2026-12-09.** Enedis a répondu le 2026-09-21 qu'un **branchement** suffit (hypothèse 36 kVA triphasé) : la réserve du moyen (aucun élément sur la distance au réseau) est en grande partie levée, et le plan de masse n'indique toujours aucun tracé. Moyen **affaibli** ; voir `dos:moyen-puissance-raccordement` pour ce qui reste (puissance supposée, servitudes de passage)." .
+
+dos:moyen-hauteurs-contradictoires note:note "**Mise à jour du 2026-12-09.** Les pièces de la DP divergent désormais **entre elles** : le cerfa décrit un pylône de 30,00 m, la coupe DP3 cote 32,00 m au sommet, le dossier d'information de l'opérateur 32,65 m (`dos:m-dp3-hauteurs`). Les trois chiffres figurent dans les documents que l'instructeur a eus ou aurait dû avoir. Le PLU ne fixe pas de hauteur au pylône (9 m pour les activités, exemption de l'article 9 probable) : le défaut est d'information et de sincérité du dossier plus que de dépassement de limite. À soumettre à l'avocat avec les trois pièces." .
+
+dos:moyen-recul-voie-limite note:note "**Mise à jour du 2026-12-09.** Le plan de masse de la DP (DP2, planche 083) dessine l'enceinte à moins d'un mètre de la limite côté route (`dos:m-recul-enceinte-dp`) ; l'incertitude de la lecture du diaporama est levée en faveur du moyen. L'arrêté du 2026-09-30 ne prescrit aucun recul. Reste la difficulté de droit : l'exemption de l'article 9 des dispositions générales." .
+
+dos:moyen-cloture-voie note:note "**Mise à jour du 2026-12-09.** DP2 et DP3 confirment la clôture grillagée de 2,00 m (RAL 6005) avec portillon, sur le bord de la route de Kerfilin (cerfa : « clôture grillagée vert RAL 6005 de 2 m »). Le cerfa justifie la hauteur par « une question de sécurité ». Aucune prescription de l'arrêté sur la clôture." .
+
+dos:moyen-seuil-pc note:note "**Mise à jour du 2026-12-09.** Surface de plancher déclarée : 1,44 m² (arrêté). Emprise au sol non lue (page du cerfa non photographiée). Cotes de la DP : massif 5,40 × 5,40 m = 29,16 m², dalle des équipements 2 m², enceinte clôturée 49,41 m² (`dos:ouvrage-enceinte-technique`). La DP a bien été déposée comme déclaration préalable ; l'arrêté ne discute pas le seuil." .
+
+dos:moyen-dim-incomplet note:note "**Mise à jour du 2026-12-09.** Une simulation d'exposition propre au site existe (`dos:doc-simulation-exposition`) : 1 à 2 V/m au maximum à 1,5 m du sol. Elle ne figurait ni dans le dossier d'information du 2 juillet ni dans le diaporama du 22 octobre ; on ignore à quelle date et à qui elle a été remise. Le moyen « simulation absente » est donc en grande partie sans objet ; reste la justification de non-partage. Aucun intérêt contentieux sur le niveau de champ lui-même (`dos:moyen-ondes`)." .
+
+dos:moyen-non-partage note:note "**Mise à jour du 2026-12-09.** Le cerfa annonce une zone technique pouvant accueillir deux opérateurs supplémentaires (`dos:m-capacite-operateurs`) : le nouveau pylône est conçu comme un support partageable. L'argument de non-partage ne vise plus l'absence de mutualisation mais le choix d'un **nouveau** support alors que quatre supports hébergeant Bouygues Telecom existent à moins de 2,6 km." .
+
+dos:moyen-delai-dim note:note "**Correction du 2026-12-09.** La mise à jour du 2026-12-02 (« ce moyen ne vaut plus que pour la DP 00122 ») est **retirée**. La DP 00139 a été déposée le **9 septembre 2026** selon l'arrêté (réception manuscrite « 03/09/2026 » sur le cerfa), soit **avant** la fin de la consultation de deux mois du 11 septembre annoncée par le maire, et pas après comme on l'avait supposé. Le moyen vaut donc pour la décision attaquable (`dos:ev-decision`) dans la lecture de la mairie ; il reste sans objet dans la lecture du schéma de l'opérateur (un mois avant la DP : le dossier d'information a été reçu le 8 juillet)." .
+
+dos:moyen-numero-panneau note:note "**Résolu le 2026-12-09.** Le numéro lu sur le panneau (« 000139 ») est celui de l'arrêté de non-opposition à la DP **00139** : le panneau concerne bien cette DP, distincte de la DP 00122 de l'avis de dépôt affiché en mairie. Ce n'est ni une erreur de recopie ni une lecture fautive. Reste une irrégularité de forme du panneau : « DP29174 26 000139 » au lieu de « DP 029 174 26 00139 » (chiffre en trop, département tronqué). Le moyen perd de sa portée ; voir `dos:dp-29174-26-00139`." .
+
+dos:doc-dossier-dp note:note "**Mise à jour du 2026-12-09.** Douze pièces de la DP 00139 ont été photographiées (cerfa pages 1, 3, 4 et 5, DP1 à DP4, arrêté page 1, avis Enedis) : emprise, coupes, reculs et équipements sont maintenant lisibles. **Manquent** : DP5 à DP8 (insertion paysagère, photomontages, environnement), les pages 2 et 6 à 18 du cerfa, l'attestation de qualité du demandeur, la page 2 de l'arrêté." .
+
+dos:ouvrage-pylone note:note "**Mise à jour du 2026-12-09.** Cotes de la DP (DP3) : pylône 30,00 m, hauteur sommitale 32,00 m ; elles diffèrent du dossier d'information (30,25 m et 32,65 m). Voir `dos:m-dp3-hauteurs`." .
+
+dos:ouvrage-zone-technique note:note "**Mise à jour du 2026-12-09.** La DP confirme la dalle de 2,00 m × 1,00 m (DP3) et ajoute l'enceinte clôturée de 9,15 × 5,40 m (`dos:ouvrage-enceinte-technique`), les armoires (`dos:equip-armoires`) et le coffret Enedis. La zone technique est prévue pour trois opérateurs." .
+
+dos:ouvrage-cloture note:note "**Mise à jour du 2026-12-09.** Clôture grillagée vert RAL 6005, 2,00 m, un portillon sur le plan, deux autres prévus pour les opérateurs supplémentaires (cerfa) ; tracée à moins d'un mètre de la limite côté route (DP2)." .
+
+dos:projet-pylone note:note "**Mise à jour du 2026-12-09.** Le projet est porté par la DP 029 174 26 00139, **autorisée par arrêté de non-opposition** (tampon du 2026-09-30). Il est conçu pour accueillir Bouygues Telecom et deux opérateurs supplémentaires ; antennes et unités radio décrites par `dos:cfg-*` et `dos:equip-*`." .
+
+# ── Actions ──────────────────────────────────────────────────
+
+dos:act-page2-arrete a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Se procurer la page 2 sur 2 de l'arrêté du 30 septembre (date, signature, voies de recours)"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ;
+    ant:soutient dos:moyen-affichage ; ant:sousEcheanceDe dos:delai-recours ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-10"^^xsd:date ;
+    prov:wasDerivedFrom src:arrete-dp-00139 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ;
+    prov:wasAttributedTo src:claude ;
+    note:note "Sans la page 2, la date exacte de la décision (29 ou 30 septembre) et la mention des recours restent inconnues. **Le recours se prépare avec cette page** : le délai de retrait de trois mois (29 décembre au plus tôt) et celui du recours (14 décembre selon le panneau) s'en déduisent. À demander au service urbanisme ou au SIADS en même temps que la date de réception du dépôt." .
+
+dos:act-dp5-dp8 a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Photographier les pièces manquantes de la DP 00139 : DP5 à DP8, cerfa pages 2 et 6 à 18, attestation"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ; ant:produit dos:doc-dossier-dp ;
+    ant:soutient dos:moyen-hauteurs-contradictoires, dos:moyen-recul-voie-limite ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Le dossier a été consulté sur place (photographies du 9 décembre) mais incomplètement. Les pièces d'insertion et le bordereau fixent ce que le demandeur a déclaré sur l'emprise au sol, l'environnement et le raccordement. Utile avant le dépôt du recours le 14 décembre." .
+
+dos:act-cartes-simulation a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Photographier les cartes de champ de la simulation d'exposition (pages suivant la légende)"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasDerivedFrom src:simulation-bouygues ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Les cartes montrent l'étendue des zones de 1 à 2 V/m et leur position par rapport aux habitations. À demander aussi la date et le destinataire de la simulation. Action de documentation : le niveau de champ n'est pas un moyen d'annulation (`dos:moyen-ondes`)." .
+
+dos:act-enedis-puissance a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Demander au service instructeur la puissance réellement déclarée à Enedis et le tracé du raccordement"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:siads-pays-bigouden ;
+    ant:soutient dos:moyen-puissance-raccordement ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-12"^^xsd:date ;
+    prov:wasDerivedFrom src:avis-enedis-2026-09-21 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Enedis a répondu sans connaître la puissance (hypothèse 36 kVA) alors que le cerfa dit 15 kVA triphasé ; l'avis est subordonné aux servitudes de passage. Demander la demande de raccordement et le plan du tracé. Peut être fait dans le même courriel que `dos:act-page2-arrete`." .
+
+dos:act-registre-dp
+    ant:statut skt:en-cours ;
+    note:note "**Mise à jour du 2026-12-09.** Établi : la DP 00139 est une demande distincte, déposée le 9 septembre 2026 (réception manuscrite 03/09), **non-opposition expresse** par arrêté tamponné le 30 septembre. **Reste à établir : le sort de la DP 00122** (déposée le 18 août) : retirée, refusée, tacite ou encore pendante. Si une non-opposition tacite existe, le maire peut la retirer jusqu'au 18 décembre (`dos:delai-retrait-tacite`) ; le recours de tiers contre elle n'a, lui, pas été déclenché faute d'affichage connu." .
+
+dos:delai-retrait-tacite note:note "**Mise à jour du 2026-12-09.** Ce scénario ne concerne plus que la DP 00122, dont le sort est inconnu ; la décision expresse sur la DP 00139 relève de `dos:delai-retrait` (29 décembre 2026 au plus tôt)." .
+
+# ── Recours gracieux (brouillon du 2026-12-09) ────────────────
+
+dos:doc-recours-gracieux a owl:NamedIndividual, ant:Document ;
+    rdfs:label "Brouillon : recours gracieux au maire et note pour le maire (DP 00139)"@fr ;
+    ant:natureDocument skt:doc-courriel ;
+    ant:urlSource "recours_gracieux_maire.txt"^^xsd:anyURI ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Lettre à envoyer en LRAR avant le 11 décembre, notification à Phoenix France Infrastructures dans les 15 jours (R.600-1, rappelé sur le panneau), note d'options pour le maire (retrait risqué : ELAN art. 222, contradictoire préalable ; voie réaliste : faire corriger le dossier par l'opérateur). Références de droit citées de mémoire : relecture par l'avocat requise." .
+
+dos:act-recours-gracieux a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Envoyer le recours gracieux au maire (LRAR + dépôt en mairie contre récépissé)"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:mairie-ploneour ; ant:produit dos:doc-recours-gracieux ;
+    ant:sousEcheanceDe dos:delai-recours ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Proroge le délai de recours contentieux s'il part avant le 14 décembre. Ne dispense pas l'avocat de préparer le recours au tribunal de Rennes et le référé-suspension." .
+
+dos:act-notifier-phoenix a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Notifier le recours gracieux à Phoenix France Infrastructures (LRAR, même jour)"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:phoenix-france ; ant:relance dos:act-recours-gracieux ;
+    ant:sousEcheanceDe dos:delai-notification ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Adresse portée par l'arrêté : 76 rue des Français Libres, 44200 Nantes ; copie au siège, 4 rue de Marivaux, 75002 Paris. Sans notification dans les 15 jours francs, le recours est irrecevable." .
+
+dos:act-courrier-maire-phoenix a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Le maire demande à l'opérateur un dossier rectifié (hauteur, reculs, emprise, raccordement) et la simulation complète"@fr ;
+    ant:menePar dos:personne-huet ; ant:cible dos:phoenix-france ;
+    ant:soutient dos:moyen-hauteurs-contradictoires, dos:moyen-recul-voie-limite ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Voie la plus réaliste pour gagner du temps sans risque d'annulation pour la commune. Alternative risquée : retrait par le maire avant le 29 décembre (`dos:act-eviter-retrait-fragile`)." .
+
+# ── Saint-Jean-Trolimon : offre d'aider à trouver un terrain (2026-12-09) ──
+
+dos:commune-saint-jean-trolimon owl:sameAs dos:commune-stjean ;
+    note:note "**Doublon signalé le 2026-12-09** : `dos:commune-stjean` (territoire, INSEE 29252) et cette entité désignent la même commune ; liés par owl:sameAs en attendant une fusion." .
+
+dos:levier-site-alternatif a owl:NamedIndividual, ant:MoyenJuridique ;
+    rdfs:label "Offre de Saint-Jean-Trolimon d'aider à trouver un terrain approprié sur son territoire"@fr ;
+    ant:viseProcedure dos:dp-29174-26-00139 ;
+    ant:etayeParMesure dos:m-dp2-limite-communale, dos:m-dist-pylone-ub ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note """**Levier de négociation, pas moyen d'annulation.** Déclaration d'un membre du conseil municipal de Saint-Jean-Trolimon, rapportée par le porteur du dossier le 2026-12-09 : la commune est prête à participer à la recherche d'un terrain approprié sur son territoire. **Source à documenter** : nom et fonction de l'élu, date, lieu (séance du conseil ? réunion publique du 22 octobre ?), existence d'un compte rendu ou d'un écrit. Une parole rapportée ne vaut rien devant un juge ni face à l'opérateur ; un compte rendu de séance, une délibération ou un courrier du maire de Saint-Jean-Trolimon, si.
+**Pourquoi c'est utile** : (1) le diaporama du 22 octobre (p. 11) trace une **zone de service autour du bourg de Saint-Jean-Trolimon** : l'objectif de couverture est donc en partie dans cette commune, et un site dans la zone de recherche y est cohérent ; (2) le pylône est à 96-102 m de la limite communale et à 106 m de la zone Ub de Saint-Jean-Trolimon (`dos:m-dp2-limite-communale`) ; (3) l'opérateur cite lui-même un « candidat C3 » et en laisse voir un autre : une offre de terrain concrète le met devant une alternative qu'il doit examiner ; (4) elle répond à l'argument du maire de Plonéour-Lanvern, qui ne peut pas refuser par motif d'opportunité.
+**Limites juridiques** : le juge de l'urbanisme n'examine pas si un meilleur site existe (indépendance des législations ; le corpus écarte les moyens liés au choix du site). Un autre terrain suppose une nouvelle DP, soumise au PLU de Saint-Jean-Trolimon, et l'accord d'un propriétaire. Aucun effet sur la décision du 30 septembre, qui reste en vigueur tant qu'elle n'est ni retirée ni annulée : **ne pas retarder le recours du 14 décembre dans l'attente d'une solution amiable.**""" .
+
+dos:act-saint-jean-ecrit a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Obtenir de Saint-Jean-Trolimon un écrit : compte rendu de séance, vœu, délibération ou courrier du maire"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:commune-saint-jean-trolimon ;
+    ant:soutient dos:levier-site-alternatif ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Les comptes rendus des séances du conseil municipal sont publics (affichage et publication) : commencer par celui où l'élu s'est exprimé. Demander un courrier du maire de Saint-Jean-Trolimon adressé au maire de Plonéour-Lanvern, à Phoenix France Infrastructures et à Bouygues Telecom, proposant une ou plusieurs parcelles et rappelant la proximité de la limite communale." .
+
+dos:act-zone-de-recherche a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Demander à Bouygues Telecom et au maire la zone de recherche, les candidats C1 à C3 et les raisons du choix de Kerfilin"@fr ;
+    ant:menePar dos:personne-huet ; ant:cible dos:bouygues-telecom ;
+    ant:soutient dos:levier-site-alternatif, dos:moyen-non-partage ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-18"^^xsd:date ;
+    prov:wasDerivedFrom src:deck-reunion-2026-10-22 ; prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Complète `dos:act-candidats-site`. Avec une offre de terrain de Saint-Jean-Trolimon, la question devient concrète : un site dans la zone de service du bourg est-il techniquement acceptable pour l'opérateur ? Interlocuteur nommé sur le dossier d'information : le responsable des relations territoriales (`dos:personne-bouillaud`) ; ne pas le solliciter avant l'accord du maire." .
+
+dos:act-saint-jean-recours a owl:NamedIndividual, ant:Action ;
+    rdfs:label "Examiner avec l'avocat si Saint-Jean-Trolimon peut s'associer au recours ou le soutenir (intérêt à agir, autorisation du conseil)"@fr ;
+    ant:menePar dos:vous ; ant:cible dos:commune-saint-jean-trolimon ;
+    ant:sousEcheanceDe dos:delai-recours ;
+    ant:statut skt:a-faire ; ant:echeance "2026-12-11"^^xsd:date ;
+    prov:wasGeneratedBy src:act-lecture-photos-2026-12-09 ; prov:wasAttributedTo src:claude ;
+    note:note "Hypothèse à faire valider : une commune limitrophe peut avoir un intérêt à agir si le projet affecte son territoire ou ses habitants ; la décision d'agir en justice relève du conseil ou, s'il l'a déléguée, du maire. Délai très court (14 décembre) : plus réaliste comme soutien politique et comme source de témoignages d'habitants que comme requérant." .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+skt:champ-0-1 skos:definition "Classe de champ électrique simulé : 0 à 1 V/m."@fr .
+skt:champ-1-2 skos:definition "Classe de champ électrique simulé : 1 à 2 V/m."@fr .
+skt:champ-2-3 skos:definition "Classe de champ électrique simulé : 2 à 3 V/m."@fr .
+skt:champ-3-4 skos:definition "Classe de champ électrique simulé : 3 à 4 V/m."@fr .
+skt:champ-4-5 skos:definition "Classe de champ électrique simulé : 4 à 5 V/m."@fr .
+skt:champ-5-6 skos:definition "Classe de champ électrique simulé : 5 à 6 V/m."@fr .
+skt:champ-6-7 skos:definition "Classe de champ électrique simulé : 6 à 7 V/m."@fr .
+skt:champ-7-8 skos:definition "Classe de champ électrique simulé : 7 à 8 V/m."@fr .
+skt:champ-8-9 skos:definition "Classe de champ électrique simulé : 8 à 9 V/m."@fr .
+skt:champ-gt-9 skos:definition "Classe de champ électrique simulé : Strictement supérieur à 9 V/m."@fr .

@@ -30,7 +30,7 @@ dos:parcelle-yx26 a owl:NamedIndividual, ant:Parcelle ;
     ant:typeDeZone skt:zone-A, skt:haie-talus ;
     ant:concerneParZone dos:zone-plu-a, dos:haie-nord, dos:haie-sud ;
     ant:sourceGeoJSON "parcelle_YX26.geojson" ;
-    note:note "Bande de 190 m sur 25 m, à l'extrémité sud de la commune. L'avis de dépôt la situe à « Kersalous », lieu-dit pourtant distant de 860 m au nord." .
+    note:note "Bande d'environ 121 m sur 34 m (3 440 m² déclarés ; le polygone du graphe en donne environ 3 390 ; chiffre de 190 m × 25 m corrigé le 2026-12-09), dont le bord ouest touche la limite communale d'après les plans DP1 et DP2. L'avis de dépôt la situe à « Kersalous », lieu-dit pourtant distant de 860 m au nord." .
 
 dos:lieudit-kersalous a owl:NamedIndividual, ant:LieuDit ;
     rdfs:label "Kersalous"@fr ; ant:dansLieu dos:commune-ploneour .
@@ -402,10 +402,10 @@ dos:dp-29174-26-00122 a owl:NamedIndividual, ant:Procedure ;
     ant:pieceDuDossier dos:doc-avis-depot, dos:doc-dossier-dp .
 
 dos:dp-29174-26-00139 a owl:NamedIndividual, ant:Procedure ;
-    rdfs:label "DP 29174 26 000139 (numéro lu sur le panneau)"@fr ; ant:numeroDossier "DP29174 26 000139" ;
+    rdfs:label "DP 029 174 26 00139 (arrêté de non-opposition du 30 septembre 2026)"@fr ; ant:numeroDossier "DP 029 174 26 00139" ;
     ant:demandeur dos:phoenix-france ; ant:instruitePar dos:mairie-ploneour ;
     ant:porteSurProjet dos:projet-pylone ; ant:pieceDuDossier dos:doc-photo-panneau ;
-    note:note "**Hypothèse à vérifier, pas un fait.** Le courrier du maire du 9 septembre invite l'opérateur à renouveler sa DP déposée le 18 août : ce dossier pourrait en être la suite. Numéro manuscrit sur le panneau, différent de DP 029 174 26 00122. Peut être une erreur de recopie (même dossier) ou un second dossier. Si c'est le même dossier, supprimer cette entité et noter l'erreur d'affichage sur dos:moyen-numero-panneau." .
+    note:note "**Fait établi le 2026-12-09** (arrêté, avis Enedis et pièces de la DP photographiés ; voir `dos:doc-arrete-dp-00139`). Cette DP est **distincte** de la DP 00122 de l'avis de dépôt : déposée le 9 septembre 2026 (réception manuscrite « 03/09/2026 » sur le cerfa) par Phoenix France Infrastructures pour « l'installation d'une antenne relais, d'une armoire technique et d'une clôture de sécurité » sur la parcelle YX 26, **non-opposition expresse** par arrêté du maire tamponné le 30 septembre 2026 (« délivrance 29/09/2026 » sur le panneau), PLU zone A, avis Enedis du 21 septembre. C'est **la décision que le panneau du 14 octobre affiche** : le délai de recours (`dos:delai-recours`) la vise. Le sort de la DP 00122 reste inconnu. Remplace l'hypothèse du 2026-10-15 (« peut être une erreur de recopie »)." .
 
 dos:dp-29174-26-00122 ant:pieceDuDossier dos:doc-dim, dos:doc-courrier-maire .
 
@@ -438,9 +438,9 @@ dos:ev-affichage-mairie a owl:NamedIndividual, ant:Evenement ;
     note:note "Cet affichage ne fait **pas** courir le délai de recours. Seul l'affichage sur le terrain le déclenche." .
 
 dos:ev-decision a owl:NamedIndividual, ant:Evenement ;
-    rdfs:label "Décision d'urbanisme (délivrée le 2026-09-29 selon le panneau)"@fr ; ant:dateEvenement "2026-09-29"^^xsd:date ;
-    ant:evenementDe dos:dp-29174-26-00122 ; ant:prouvePar dos:doc-photo-panneau ;
-    note:note "**Date lue sur le panneau d'affichage** (case « date de délivrance », écriture manuscrite), non confirmée par la mairie. Elle remplace l'estimation du 18 septembre (un mois d'instruction après le dépôt du 18 août). Un écart de onze jours suggère une instruction prolongée (consultation, pièces complémentaires), **ou** que la date concerne le dossier au numéro différent lu sur le panneau (voir dos:dp-29174-26-00139). Nature de la décision (non-opposition expresse ou tacite) inconnue : demander l'arrêté ou l'attestation de non-opposition tacite. Le délai de retrait de trois mois (dos:delai-retrait) court de cette décision." .
+    rdfs:label "Arrêté de non-opposition à la DP 00139 (délivré le 2026-09-29 selon le panneau, tampon du 2026-09-30)"@fr ; ant:dateEvenement "2026-09-29"^^xsd:date ;
+    ant:evenementDe dos:dp-29174-26-00139 ; ant:prouvePar dos:doc-arrete-dp-00139, dos:doc-photo-panneau ;
+    note:note "**Confirmé le 2026-12-09 par l'arrêté lui-même** (`dos:doc-arrete-dp-00139`) : non-opposition **expresse**, sans prescription de fond (l'article 2 ne rappelle que la prise en charge des réseaux, L.332-15). La date du panneau est le 29 septembre ; le tampon de la mairie sur la page 1 est du 30 septembre ; la page 2 (date de l'arrêté, signature) manque : `dos:act-page2-arrete`. On retient le 29 septembre, date la plus précoce, pour calculer les délais. Cet événement était rattaché à la DP 00122 par erreur avant le 2026-12-09 ; le délai de retrait de trois mois (`dos:delai-retrait`) court de cette décision." .
 
 dos:ev-affichage-terrain a owl:NamedIndividual, ant:Evenement ;
     rdfs:label "Affichage sur le terrain (panneau posé le 2026-10-14)"@fr ;
@@ -481,8 +481,10 @@ dos:delai-notification a owl:NamedIndividual, ant:Delai ;
     note:note "À peine d'irrecevabilité. Erreur la plus fréquente et la plus fatale des recours de riverains." .
 
 dos:delai-retrait a owl:NamedIndividual, ant:Delai ;
-    rdfs:label "Retrait d'une décision illégale (3 mois)"@fr ; ant:duree "3 mois" ;
-    ant:declenchePar dos:ev-decision ; ant:fondementDuDelai dos:art-l424-5 .
+    rdfs:label "Retrait d'une décision illégale (3 mois), arrêté de la DP 00139"@fr ; ant:duree "3 mois" ;
+    ant:debuteLe "2026-09-29"^^xsd:date ; ant:expireLe "2026-12-29"^^xsd:date ;
+    ant:declenchePar dos:ev-decision ; ant:fondementDuDelai dos:art-l424-5 ;
+    note:note "Expiration au 29 décembre 2026 au plus tôt (30 si la décision est du 30 septembre). Un retrait est le plus souvent annulé à la demande de l'opérateur (`dos:act-eviter-retrait-fragile`)." .
 
 # ═══════════════════════════════════════════════════════════════
 #  MOYENS JURIDIQUES
@@ -491,26 +493,26 @@ dos:delai-retrait a owl:NamedIndividual, ant:Delai ;
 dos:moyen-seuil-pc a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Emprise > 20 m² : un permis de construire était requis"@fr ;
     ant:fondementJuridique dos:art-r421-9 ; ant:etayePar dos:doc-dossier-dp ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Moyen le plus tranchant. Se vérifie sur le plan de masse : emprise cumulée de la dalle, des armoires, du coffret et de la zone clôturée. **Point d'attention (2026-10-15)** : l'avis du Conseil d'État du 21 mars 2024 (n° 490536), **lu à la source le 2026-10-15**, exclut du calcul l'emprise du pylône lui-même ; seuls les locaux et installations techniques comptent (voir dos:act-lire-avis-ce-2024). **Chiffres de l'opérateur (dossier d'information, 2026-10-15)** : dalle technique 2 m² (dos:m-dalle-technique) mais massif béton du pylône 29,16 m² (dos:m-massif-beton) : le moyen ne tient que si la fondation compte comme emprise au sol ; sinon la dalle de 2 m² reste sous le seuil de 20 m², et c'est un seuil de 5 m² qui sépare alors la déclaration préalable de l'absence de formalité (non vérifié). Le moyen est donc **très fragile** : la fondation relève du pylône et ne compte pas, et les décisions lues (108 jugées, aucune victoire) l'écartent systématiquement." .
 
 dos:moyen-talus a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Destruction de haies/talus protégés non déclarée"@fr ;
     ant:fondementJuridique dos:art-l151-23, dos:plu-art-6 ;
-    ant:etayePar dos:doc-dossier-dp ; ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:etayePar dos:doc-dossier-dp ; ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Deux linéaires protégés (121 m et 183 m) touchent la parcelle. Vérifier le tracé de l'accès sur le plan de masse." .
 
 dos:moyen-zone-humide a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Atteinte à la zone humide voisine"@fr ;
     ant:fondementJuridique dos:art-l151-23 ; ant:etayeParMesure dos:m-dist-zone-humide ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Dépend du tracé de la piste d'accès et de la gestion des eaux pluviales de la dalle. À trancher sur plans." .
 
 dos:moyen-zone-a a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Violation des conditions de la zone A (paysage, activité agricole)"@fr ;
     ant:fondementJuridique dos:plu-regle-a-i-2-3 ;
     ant:etayeParMesure dos:m-covisibilite, dos:m-dist-maison1 ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Règle du PLU, donc plus solide qu'un standard général comme R. 111-27." .
 
 dos:moyen-covisibilite a owl:NamedIndividual, ant:MoyenJuridique ;
@@ -518,19 +520,19 @@ dos:moyen-covisibilite a owl:NamedIndividual, ant:MoyenJuridique ;
     ant:fondementJuridique dos:art-r111-27, dos:art-l621-30-patrimoine ;
     ant:etayeParMesure dos:m-covisibilite, dos:m-dist-manoir, dos:m-dist-abords ;
     ant:etayePar dos:doc-carte-covisibilite ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Moyen de renfort, jamais autonome : la parcelle est hors périmètre des abords. Apporte surtout un requérant crédible de plus." .
 
 dos:moyen-affichage a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Irrégularité de l'affichage sur le terrain"@fr ;
     ant:fondementJuridique dos:art-r600-2 ; ant:etayePar dos:doc-panneau, dos:doc-photo-panneau ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "N'annule pas l'autorisation, mais empêche le délai de courir. Le moyen qui achète du temps. Constats sur la photo du 14 octobre : numéro de dossier discordant (voir dos:moyen-numero-panneau), mention « Permis de construire » pour une déclaration préalable, surface de plancher laissée vide, droits de recours imprimés en très petits caractères. À apprécier sur place et avec un conseil : aucune de ces anomalies n'est établie comme cause d'irrégularité." .
 
 dos:moyen-numero-panneau a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Numéro de dossier du panneau différent de celui de l'avis de dépôt"@fr ;
     ant:fondementJuridique dos:art-r600-2, dos:art-a424-16 ; ant:etayePar dos:doc-photo-panneau, dos:doc-avis-depot ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "Le panneau indique « DP 29 174 26 000139 » ; l'avis de dépôt affiché en mairie indique DP 029 174 26 00122. Trois lectures : erreur de recopie de l'opérateur, second dossier distinct, ou lecture erronée d'une écriture manuscrite. **Hypothèse renforcée par le courrier du maire du 9 septembre** (il demande à l'opérateur de renouveler sa demande après la période d'information) : le dossier 000139 pourrait être cette DP renouvelée, décidée le 29 septembre ; dans ce cas la DP du 18 août (00122) aurait été remplacée et la décision attaquable serait celle du 29 septembre. **À trancher en mairie avant tout usage.** Si l'affichage est irrégulier, le délai de recours peut ne pas courir ; la sévérité du juge sur ce type d'erreur n'est pas établie ici." .
 
 dos:art-a424-16 a owl:NamedIndividual, ant:ArticleDeCode ;
@@ -540,25 +542,25 @@ dos:art-a424-16 a owl:NamedIndividual, ant:ArticleDeCode ;
 
 dos:moyen-dim a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Absence de dossier d'information mairie (abandonné : le dossier existe)"@fr ;
-    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     ant:etayePar dos:doc-dim, dos:doc-courrier-maire ;
     note:note "**Moyen contredit par deux pièces (2026-10-15).** Le dossier d'information de Bouygues Telecom existe (daté du 2 juillet 2026) et le maire écrit l'avoir reçu le 8 juillet et mis en ligne le 11 juillet. La note précédente (la page de la commune ne montrait que deux dossiers de 2024) se fondait sur une consultation du site dont la date n'est pas connue : soit antérieure au 11 juillet, soit la page n'était pas à jour. Ne pas invoquer l'absence de dossier. Voir plutôt dos:moyen-dim-incomplet et dos:moyen-delai-dim." .
 
 dos:moyen-dim-incomplet a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Dossier d'information incomplet : pas de simulation d'exposition ni de justification de non-partage"@fr ;
-    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     ant:etayePar dos:doc-dim, dos:doc-courrier-maire ;
     note:note "Constats : les tableaux d'estimation du champ reçu (p. 18 du dossier) sont vides sur la copie lue ; le maire demande le 9 septembre la simulation d'exposition et la justification du choix de ne pas partager un site ou un pylône existant (II-D de l'article L. 34-9-1 CPCE). **Limites** : (1) selon le schéma du dossier lui-même (version de gabarit V1121), le maire dispose de **huit jours** à compter de la réception pour demander la simulation, et sa demande date de deux mois après ; (2) l'effet d'un dossier d'information incomplet sur la légalité de l'autorisation d'urbanisme n'est pas établi ici. La justification de non-partage est un sujet distinct, rapproché de l'analyse de redondance de couverture. L'article cité par le maire n'a pas été lu sur Légifrance." .
 
 dos:moyen-delai-dim a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Déclaration préalable déposée avant la fin de la période de consultation du dossier d'information"@fr ;
-    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:fondementJuridique dos:art-l34-9-1-cpce ; ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     ant:etayePar dos:doc-courrier-maire, dos:doc-dim ;
     note:note "Faits : dossier d'information reçu le 8 juillet 2026, en ligne le 11 juillet avec une consultation de deux mois jusqu'au 11 septembre ; DP déposée le 18 août, soit 41 jours après la réception. Le maire demande à l'opérateur de **renouveler** sa demande après la période d'information (courrier du 9 septembre). **Deux lectures de la règle** : le schéma du dossier d'information de l'opérateur (V1121) parle d'un mois avant le dépôt de la DP, ce qui serait respecté (41 jours) ; le maire retient deux mois de consultation. Laquelle s'applique dépend du texte en vigueur de l'article L. 34-9-1, **non lu**. Si le délai de deux mois s'impose, la DP du 18 août est prématurée, et la DP au numéro 000139 vue sur le panneau pourrait être la demande renouvelée (hypothèse, voir dos:dp-29174-26-00139)." .
 
 dos:moyen-ondes a owl:NamedIndividual, ant:MoyenJuridique ;
     rdfs:label "Exposition aux ondes / santé publique"@fr ;
-    ant:viseProcedure dos:dp-29174-26-00122 ;
+    ant:viseProcedure dos:dp-29174-26-00122, dos:dp-29174-26-00139 ;
     note:note "**Écarté volontairement.** La police des ondes appartient à l'État seul. Invoqué en contentieux d'urbanisme, ce moyen est rejeté et décrédibilise les autres. Conservé dans le graphe pour ne pas être reproposé." .
 
 # ═══════════════════════════════════════════════════════════════
@@ -688,3 +690,6 @@ dos:act-lire-avis-ce-2024 a owl:NamedIndividual, ant:Action ;
     rdfs:label "Lire l'avis du Conseil d'État du 21 mars 2024 (n° 490536) sur le calcul de l'emprise"@fr ;
     ant:menePar dos:vous ; ant:soutient dos:moyen-seuil-pc ; ant:statut skt:obtenu ;
     note:note "**Lu à la source le 2026-10-15** (copie dans corpus/decisions/CE/2024). Avis rendu sur question du TA de Rennes dans l'affaire de Guichen (Ille-et-Vilaine, Orange). Il juge que, pour les seuils de l'article R.421-9 c) et j) et de l'article R.421-2 a), seules comptent la surface de plancher et l'emprise au sol des **locaux et installations techniques**, **pas l'emprise des pylônes**. Une antenne de toute hauteur dont les locaux techniques font plus de 5 m² et au plus 20 m² reste en déclaration préalable ; au-delà de 20 m², il faut un permis. Conséquence pour Kersalous : la fondation du pylône (29,16 m²) relève du pylône et ne compte probablement pas ; ce qui compte, c'est la dalle et les locaux techniques (dalle de 2 m² au dossier). L'affaire de Guichen s'est ensuite jouée ailleurs : le TA de Rennes puis la CAA de Nantes (8 juillet 2025, n° 24NT02240) ont annulé la déclaration pour violation du plan de prévention des risques d'inondation." .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+dos:bouygues-telecom rdfs:comment "Bouygues Telecom, opérateur de réseau mobile."@fr .

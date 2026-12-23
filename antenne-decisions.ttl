@@ -90788,3 +90788,6 @@ dos:avocat-wistan-plateaux a owl:NamedIndividual, ant:Avocat ; rdfs:label "Me Wi
 dos:avocat-woldanski a owl:NamedIndividual, ant:Avocat ; rdfs:label "Me Woldanski"@fr .
 dos:avocat-woloch a owl:NamedIndividual, ant:Avocat ; rdfs:label "Me Woloch"@fr .
 dos:avocat-zago a owl:NamedIndividual, ant:Avocat ; rdfs:label "Me Zago"@fr .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+src:DecisionOpenData rdfs:comment "Décision de justice diffusée en open data et conservée comme source."@fr .

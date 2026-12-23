@@ -41,3 +41,5 @@ carte:plu a owl:NamedIndividual,
     sm:wmsLayers "wms-v:Zone_urba" ;
     sm:wmsTransparent "true" .
 
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+<https://kersalous.bzh/carte> rdfs:comment "Fonds et couches de carte du dossier."@fr .

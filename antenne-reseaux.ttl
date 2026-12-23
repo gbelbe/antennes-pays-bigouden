@@ -1285,3 +1285,7 @@ dos:station-projetee-kersalous a owl:NamedIndividual, ant:StationRadio ;
     ant:azimuts "110|200|290" ;
     prov:wasDerivedFrom src:dim-bouygues ; prov:wasGeneratedBy src:act-affirmation-operateur ;
     note:note "Pas de numéro ANFR : la station n'est pas encore déclarée au registre. Caractéristiques lues dans le dossier d'information (p. 15) : 3 antennes à faisceau fixe, HMA 28,60 m, inclinaison 0°, 4G LTE 700/800/1800/2600 et 4G/5G à 2 100 MHz ; PIRE de 31,62 à 38,09 dBW ; antennes 5G orientables (NR 3 500) : tableau quasi vide. Le dossier cite un accord de mutualisation Bouygues Telecom / SFR : le partage du site avec SFR n'est ni exclu ni établi." .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+dos:operateur-orange rdfs:comment "Orange, opérateur de réseau mobile."@fr .
+dos:operateur-free rdfs:comment "Free Mobile, opérateur de réseau mobile."@fr .

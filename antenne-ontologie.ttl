@@ -25,7 +25,7 @@ il est alors dessiné une seconde fois, en doublon, sans parent dans la hiérarc
     rdfs:label "Antenne — ontologie de pilotage"@fr ;
     dcterms:description "Ontologie de suivi d'un dossier d'urbanisme contesté : territoire, acteurs, corpus juridique, procédure, moyens et actions. Conçue pour piloter l'action, pas pour décrire le monde."@fr ;
     dcterms:title "Opposition à un projet d'antenne-relais — ontologie de pilotage"@fr ;
-    owl:versionInfo "0.5.0" ;
+    owl:versionInfo "0.6.0" ;
     note:note """# Comment utiliser ce graphe
 
 Cinq modules : **Territoire**, **Acteurs**, **Corpus**, **Procédure & Action**, **Réseaux** (supports et stations d'antennes existants ou projetés, zones de couverture simulées), **Jurisprudence** (décisions de la justice administrative sur d'autres antennes, classées par la taxonomie du contentieux : moyens, résultats, contexte).
@@ -660,7 +660,7 @@ ant:generationPresente a owl:ObjectProperty ;
 
 ant:statutInstallation a owl:ObjectProperty ;
     rdfs:label "statut de l'installation"@fr ;
-    rdfs:domain ant:SupportAntenne, ant:StationRadio ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ant:SupportAntenne ant:StationRadio ) ] ;
     rdfs:range ant:StatutInstallation ;
     note:note "Pour un support : le meilleur statut parmi ses stations." .
 
@@ -873,7 +873,7 @@ ant:nombreSupportsTotal a owl:DatatypeProperty ;
 
 ant:identifiantSiteOperateur a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "identifiant de site chez l'opérateur"@fr ;
-    rdfs:domain ant:ProjetAntenne, ant:SupportAntenne ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ant:ProjetAntenne ant:SupportAntenne ) ] ;
     rdfs:range xsd:string ;
     note:note "Code interne de l'opérateur (ex. T18D84 pour Bouygues Telecom). Distinct du numéro de dossier d'urbanisme et de l'identifiant ANFR, qui n'existe qu'après déclaration du support." .
 
@@ -963,3 +963,238 @@ ant:creeParProcedure a owl:ObjectProperty ;
     rdfs:label "créée par la procédure"@fr ;
     rdfs:domain ant:ZoneReglementaire ;
     rdfs:range ant:Evenement .
+
+
+# ═══ Équipements et exposition simulée (pièces de la DP 00139, 2026-12-09) ═══
+
+ant:EquipementTechnique a owl:Class ;
+    rdfs:label "Équipement technique"@fr ;
+    rdfs:comment "Matériel posé sur ou au pied du support : armoire, coffret d'énergie, coffret du gestionnaire de réseau, unité radio (RRU), parabole de faisceau hertzien."@fr ;
+    rdfs:subClassOf ant:Ouvrage ;
+    note:note "Sous-classe d'Ouvrage : se rattache au projet par `ant:comprendOuvrage`, porte `ant:hauteur` et `ant:empriseAuSol` quand la pièce les donne. Les cotes viennent des plans de la DP (DP3, DP4)." .
+
+ant:referenceMateriel a owl:DatatypeProperty ;
+    rdfs:label "référence du matériel"@fr ;
+    rdfs:domain ant:EquipementTechnique ;
+    rdfs:range xsd:string .
+
+ant:bandesMHz a owl:DatatypeProperty ;
+    rdfs:label "bandes de fréquences (MHz)"@fr ;
+    rdfs:domain ant:EquipementTechnique ;
+    rdfs:range xsd:string ;
+    note:note "Liste telle qu'écrite sur la pièce (ex. « 700-800-900 »)." .
+
+ant:dimensionsM a owl:DatatypeProperty ;
+    rdfs:label "dimensions (m)"@fr ;
+    rdfs:domain ant:EquipementTechnique ;
+    rdfs:range xsd:string ;
+    note:note "Largeur × profondeur × hauteur, en mètres, lues sur le plan." .
+
+ant:ConfigurationRadio a owl:Class ;
+    rdfs:label "Configuration d'émission"@fr ;
+    rdfs:comment "Paramètres d'émission d'une bande d'une station : puissance en entrée d'antenne, gain, inclinaison, hauteur du milieu de l'antenne."@fr ;
+    note:note "Une ligne du tableau « Caractéristiques de l'installation » de la simulation d'exposition. Sur le site de Kerfilin les trois azimuts portent les mêmes valeurs : une configuration par bande, partagée par les trois secteurs. Valeurs fournies par l'opérateur, non vérifiables." .
+
+ant:configurationDe a owl:ObjectProperty ;
+    rdfs:label "configuration de la station"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range ant:StationRadio .
+
+ant:systemeConfigure a owl:ObjectProperty ;
+    rdfs:label "système configuré"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range ant:SystemeRadio .
+
+ant:puissanceEntreeW a owl:DatatypeProperty ;
+    rdfs:label "puissance maximale en entrée d'antenne (W)"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range xsd:decimal .
+
+ant:gainDbi a owl:DatatypeProperty ;
+    rdfs:label "gain d'antenne maximal (dBi)"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range xsd:decimal .
+
+ant:tiltDegres a owl:DatatypeProperty ;
+    rdfs:label "inclinaison électrique et mécanique prévisionnelle (°)"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range xsd:decimal .
+
+ant:hauteurMilieuAntenne a owl:DatatypeProperty ;
+    rdfs:label "hauteur du milieu de l'antenne (m)"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range xsd:decimal ;
+    note:note "Au-dessus du sol. À ne pas confondre avec la hauteur du support (`ant:hauteurSupport`)." .
+
+ant:NiveauDeChamp a owl:Class ;
+    rdfs:label "Niveau de champ électrique"@fr ;
+    rdfs:comment "Classe de champ électrique (V/m) de la légende des cartes de simulation d'exposition, avec sa couleur."@fr ;
+    rdfs:subClassOf skos:Concept ;
+    note:note "Vocabulaire de la légende des cartes de l'opérateur (échelle de 0 à plus de 9 V/m, dix classes). Les couleurs sont lues sur une photographie : approximatives." .
+
+ant:valeurMinVm a owl:DatatypeProperty ;
+    rdfs:label "borne basse (V/m)"@fr ;
+    rdfs:domain ant:NiveauDeChamp ;
+    rdfs:range xsd:decimal .
+
+ant:valeurMaxVm a owl:DatatypeProperty ;
+    rdfs:label "borne haute (V/m)"@fr ;
+    rdfs:domain ant:NiveauDeChamp ;
+    rdfs:range xsd:decimal ;
+    note:note "Absente pour la classe « strictement supérieure à 9 V/m »." .
+
+ant:niveauDeChamp a owl:ObjectProperty ;
+    rdfs:label "niveau de champ simulé"@fr ;
+    rdfs:domain ant:Mesure ;
+    rdfs:range ant:NiveauDeChamp .
+
+ant:consulte a owl:ObjectProperty ;
+    rdfs:label "a consulté"@fr ;
+    rdfs:domain ant:Procedure ;
+    rdfs:range ant:Acteur ;
+    note:note "Service ou gestionnaire de réseau saisi pour avis pendant l'instruction (ex. Enedis sur la DP 00139). Distinct de `ant:instruitePar`." .
+
+ant:bandeMHz a owl:DatatypeProperty ;
+    rdfs:label "bande de fréquence (MHz)"@fr ;
+    rdfs:domain ant:ConfigurationRadio ;
+    rdfs:range xsd:integer .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+ant:ArticleDeCode rdfs:comment "Disposition numérotée d'un code juridique."@fr .
+ant:Jurisprudence rdfs:comment "Décision de justice utile à l'analyse du dossier."@fr .
+ant:aRole rdfs:comment "Rôle que tient un acteur dans le dossier."@fr .
+ant:axe skos:definition "Axe de classement : axe."@fr .
+ant:cible rdfs:comment "Acteur auquel une action est adressée."@fr .
+ant:codeInsee rdfs:comment "Code attribué à une commune par l'INSEE."@fr .
+ant:comprendOuvrage rdfs:comment "Ouvrage faisant partie d'un projet d'antenne."@fr .
+ant:concerneParZone rdfs:comment "Zone réglementaire qui touche une parcelle."@fr .
+ant:contenance rdfs:comment "Superficie d'une parcelle, en mètres carrés."@fr .
+ant:dansLieu rdfs:comment "Objet géographique qui en contient un autre."@fr .
+ant:dateEvenement rdfs:comment "Date à laquelle un événement a eu lieu ou doit avoir lieu."@fr .
+ant:declenchePar rdfs:comment "Événement qui fait courir un délai."@fr .
+ant:demandeur rdfs:comment "Organisation qui a déposé la demande à l'origine de la procédure."@fr .
+ant:distanceParcelle rdfs:comment "Distance entre un objet géographique et la parcelle du projet, en mètres."@fr .
+ant:duree rdfs:comment "Longueur d'un délai."@fr .
+ant:echeance rdfs:comment "Date limite pour accomplir une action."@fr .
+ant:empriseAuSol rdfs:comment "Surface occupée au sol par un ouvrage, en mètres carrés."@fr .
+ant:estProprietaireDe rdfs:comment "Parcelle dont un acteur est propriétaire."@fr .
+ant:datePublication rdfs:comment "Date à laquelle un document a été publié."@fr .
+ant:etayePar rdfs:comment "Document qui appuie un moyen juridique."@fr .
+ant:etayeParMesure rdfs:comment "Mesure qui appuie un moyen juridique."@fr .
+ant:evenementDe rdfs:comment "Procédure à laquelle se rattache un événement."@fr .
+ant:exploite rdfs:comment "Parcelle qu'un acteur exploite."@fr .
+ant:filialeDe rdfs:comment "Entreprise qui contrôle l'entreprise décrite."@fr .
+ant:fondementDuDelai rdfs:comment "Texte juridique qui fixe un délai."@fr .
+ant:fondementJuridique rdfs:comment "Texte juridique sur lequel repose un moyen."@fr .
+ant:habite rdfs:comment "Bâtiment où réside une personne."@fr .
+ant:hauteur rdfs:comment "Hauteur d'un ouvrage, en mètres."@fr .
+ant:identifiantCadastral rdfs:comment "Identifiant unique d'une parcelle au cadastre (IDU)."@fr .
+ant:implanteSur rdfs:comment "Parcelle sur laquelle le projet d'antenne est prévu."@fr .
+ant:instruitePar rdfs:comment "Administration qui instruit une procédure."@fr .
+ant:menePar rdfs:comment "Acteur qui conduit une action."@fr .
+ant:methode rdfs:comment "Méthode ou source ayant permis d'obtenir une mesure."@fr .
+ant:natureDocument rdfs:comment "Catégorie d'un document."@fr .
+ant:numeroDossier rdfs:comment "Numéro attribué à une procédure par l'administration."@fr .
+ant:parRapportA rdfs:comment "Objet géographique servant de référence à une mesure."@fr .
+ant:pieceDuDossier rdfs:comment "Document faisant partie du dossier d'une procédure."@fr .
+ant:porteSurObjet rdfs:comment "Objet géographique que la mesure décrit."@fr .
+ant:porteSurProjet rdfs:comment "Projet d'antenne visé par une procédure."@fr .
+ant:produit rdfs:comment "Document qui résulte d'une action."@fr .
+ant:prouvePar rdfs:comment "Document qui établit la réalité d'un événement."@fr .
+ant:reference rdfs:comment "Référence officielle d'un texte juridique."@fr .
+ant:relance rdfs:comment "Action antérieure que cette action relance."@fr .
+ant:representantLegal rdfs:comment "Personne qui représente légalement une organisation."@fr .
+ant:siren rdfs:comment "Numéro SIREN d'une organisation."@fr .
+ant:sourceGeoJSON rdfs:comment "Fichier GeoJSON d'où provient la géométrie."@fr .
+ant:sousEcheanceDe rdfs:comment "Délai avant lequel l'action doit être accomplie."@fr .
+ant:soutient rdfs:comment "Moyen juridique que l'action contribue à établir."@fr .
+ant:statut rdfs:comment "État d'avancement d'une action."@fr .
+ant:typeDeZone rdfs:comment "Catégorie de zonage ou de protection d'un objet géographique."@fr .
+ant:unite rdfs:comment "Unité dans laquelle une mesure est exprimée."@fr .
+ant:urlSource rdfs:comment "Adresse web de la source d'une information."@fr .
+ant:valeur rdfs:comment "Valeur numérique d'une mesure."@fr .
+ant:viseProcedure rdfs:comment "Procédure contre laquelle un moyen est dirigé."@fr .
+ant:NatureDocument skos:definition "Nature de document : Nature de document."@fr .
+ant:Statut skos:definition "Statut d'avancement : Statut d'avancement."@fr .
+ant:ZoneAgricole rdfs:comment "Zone du PLU classée agricole (A)."@fr .
+ant:ZoneNaturelle rdfs:comment "Zone du PLU classée naturelle (N)."@fr .
+ant:ZoneUrbaine rdfs:comment "Zone du PLU classée urbaine (U)."@fr .
+ant:ZoneAUrbaniser rdfs:comment "Zone du PLU classée à urbaniser (AU)."@fr .
+ant:ZoneHumide rdfs:comment "Zone humide protégée par le règlement d'urbanisme."@fr .
+ant:EspaceBoiseClasse rdfs:comment "Bois ou plantation classé à conserver par le PLU."@fr .
+ant:HaieTalus rdfs:comment "Haie ou talus que le PLU impose de préserver."@fr .
+ant:CoursEauProtege rdfs:comment "Cours d'eau protégé par le règlement d'urbanisme."@fr .
+ant:ElementPatrimoineLocal rdfs:comment "Élément du patrimoine local identifié et protégé par le PLU."@fr .
+ant:PerimetreAbords rdfs:comment "Périmètre de protection autour d'un monument historique."@fr .
+ant:BandeDeReglement rdfs:comment "Bande de terrain où s'applique une règle de recul."@fr .
+ant:debuteLe rdfs:comment "Date à laquelle un délai commence à courir."@fr .
+ant:expireLe rdfs:comment "Date à laquelle un délai prend fin."@fr .
+ant:Organisation rdfs:comment "Acteur collectif, tel qu'une entreprise, une administration ou une association."@fr .
+ant:Generation skos:definition "Concept du dossier : Génération de réseau."@fr .
+ant:surSupport rdfs:comment "Support sur lequel une station radio est installée."@fr .
+ant:exploiteePar rdfs:comment "Opérateur mobile qui exploite une station radio."@fr .
+ant:appartientAuReseau rdfs:comment "Réseau mobile dont fait partie une station radio."@fr .
+ant:operePar rdfs:comment "Opérateur mobile qui gère un réseau."@fr .
+ant:systemeRadio rdfs:comment "Système radio avec lequel une station émet."@fr .
+ant:systemeEnProjet rdfs:comment "Système radio autorisé pour une station mais pas encore en service."@fr .
+ant:generationDuSysteme rdfs:comment "Génération de réseau à laquelle appartient un système radio."@fr .
+ant:operateurPresent rdfs:comment "Opérateur mobile présent sur un support."@fr .
+ant:generationPresente rdfs:comment "Génération de réseau disponible sur un support."@fr .
+ant:statutInstallation rdfs:comment "État d'avancement de l'installation d'un support ou d'une station."@fr .
+ant:porteurDuSupport rdfs:comment "Entreprise qui porte un support d'antenne."@fr .
+ant:hauteurSupport rdfs:comment "Hauteur d'un support d'antenne, en mètres."@fr .
+ant:identifiantSupportAnfr rdfs:comment "Identifiant d'un support dans le registre de l'ANFR (SUP_ID)."@fr .
+ant:numeroStationAnfr rdfs:comment "Numéro d'une station dans le registre de l'ANFR."@fr .
+ant:azimuts rdfs:comment "Orientations des antennes d'une station, en degrés."@fr .
+ant:nombreOperateurs rdfs:comment "Nombre d'opérateurs présents sur un support."@fr .
+ant:couvertureDuReseau rdfs:comment "Réseau mobile dont la zone décrit la couverture."@fr .
+ant:operateurCouvert rdfs:comment "Opérateur dont la zone décrit la couverture."@fr .
+ant:generationCouverte rdfs:comment "Génération de réseau que la zone de couverture décrit."@fr .
+ant:niveauDeCouverture rdfs:comment "Qualité de couverture attribuée à la zone."@fr .
+ant:dateDesDonnees rdfs:comment "Date de validité des données de couverture."@fr .
+ant:surfaceKm2 rdfs:comment "Superficie d'une zone de couverture, en kilomètres carrés."@fr .
+ant:situeDansZoneDeCouverture rdfs:comment "Zone de couverture dans laquelle se trouve un objet géographique."@fr .
+ant:rang rdfs:comment "Position d'un niveau de couverture dans l'ordre de qualité."@fr .
+ant:dateDecision rdfs:comment "Date à laquelle la décision de justice a été rendue."@fr .
+ant:rendueParJuridiction rdfs:comment "Juridiction qui a rendu la décision."@fr .
+ant:verifieSurSource rdfs:comment "Indique si la décision a été vérifiée sur son texte."@fr .
+ant:proprietaireSupport rdfs:comment "Catégorie de propriétaire d'un support d'antenne."@fr .
+ant:codeProprietaireAnfr rdfs:comment "Code d'un type de propriétaire dans le registre de l'ANFR (TPO_ID)."@fr .
+ant:designeEntreprise rdfs:comment "Entreprise que désigne un code de propriétaire."@fr .
+ant:coactionnaireDe rdfs:comment "Entreprise dont l'entreprise décrite détient une partie du capital."@fr .
+ant:cedant rdfs:comment "Entreprise qui cède des sites lors d'une opération."@fr .
+ant:nombreSites rdfs:comment "Nombre de sites concernés par une opération."@fr .
+ant:surProprietaire rdfs:comment "Type de propriétaire auquel une mesure est restreinte."@fr .
+ant:operateurHeberge rdfs:comment "Opérateur hébergé auquel une mesure est restreinte."@fr .
+ant:nombreSupports rdfs:comment "Nombre de supports comptés au numérateur d'une mesure."@fr .
+ant:nombreSupportsTotal rdfs:comment "Nombre total de supports servant de dénominateur."@fr .
+ant:identifiantSiteOperateur rdfs:comment "Code interne attribué à un site par l'opérateur."@fr .
+ant:distanceProjet rdfs:comment "Distance entre un objet géographique et le pylône, en mètres."@fr .
+ant:rayonAffichage rdfs:comment "Rayon ou largeur de la bande représentée, en mètres."@fr .
+ant:geometrieDerivee rdfs:comment "Indique si la géométrie a été calculée plutôt que reprise d'une source."@fr .
+ant:origineGpu rdfs:comment "Identifiant du document d'urbanisme sur le Géoportail de l'urbanisme."@fr .
+ant:reglementeZone rdfs:comment "Zone réglementaire à laquelle s'applique une règle."@fr .
+ant:applicabiliteAuProjet rdfs:comment "Appréciation de l'application d'une règle au projet."@fr .
+ant:articlePlu rdfs:comment "Article du règlement du PLU qui énonce la règle."@fr .
+ant:valeurLimite rdfs:comment "Seuil chiffré fixé par une règle."@fr .
+ant:uniteLimite rdfs:comment "Unité du seuil chiffré d'une règle."@fr .
+ant:codeZone rdfs:comment "Code du secteur attribué par le PLU."@fr .
+ant:definiePar rdfs:comment "Définition de zone qui décrit une zone réglementaire."@fr .
+ant:surfaceHa rdfs:comment "Superficie d'une zone, en hectares."@fr .
+ant:statutPlu rdfs:comment "Situation d'une zone au regard du PLU."@fr .
+ant:creeParProcedure rdfs:comment "Événement de procédure qui a créé la zone."@fr .
+ant:referenceMateriel rdfs:comment "Référence commerciale ou technique d'un équipement."@fr .
+ant:bandesMHz rdfs:comment "Bandes de fréquences prises en charge par un équipement, en mégahertz."@fr .
+ant:dimensionsM rdfs:comment "Dimensions d'un équipement, en mètres."@fr .
+ant:configurationDe rdfs:comment "Station radio à laquelle se rapporte une configuration."@fr .
+ant:systemeConfigure rdfs:comment "Système radio que la configuration décrit."@fr .
+ant:puissanceEntreeW rdfs:comment "Puissance maximale à l'entrée de l'antenne, en watts."@fr .
+ant:gainDbi rdfs:comment "Gain maximal de l'antenne, en dBi."@fr .
+ant:tiltDegres rdfs:comment "Inclinaison prévue de l'antenne, électrique et mécanique, en degrés."@fr .
+ant:hauteurMilieuAntenne rdfs:comment "Hauteur du milieu de l'antenne au-dessus du sol, en mètres."@fr .
+ant:valeurMinVm rdfs:comment "Borne basse d'une classe de champ électrique, en volts par mètre."@fr .
+ant:valeurMaxVm rdfs:comment "Borne haute d'une classe de champ électrique, en volts par mètre."@fr .
+ant:niveauDeChamp rdfs:comment "Classe de champ électrique obtenue par simulation."@fr .
+ant:consulte rdfs:comment "Acteur consulté au cours d'une procédure."@fr .
+ant:bandeMHz rdfs:comment "Bande de fréquence d'une configuration, en mégahertz."@fr .
+ant:codeZone rdfs:domain [ a owl:Class ; owl:unionOf ( ant:ZoneReglementaire ant:DefinitionDeZone ) ] .

@@ -713,3 +713,6 @@ dos:plu-a-captage a owl:NamedIndividual, ant:RegleDeZone ;
     prov:wasDerivedFrom src:plu-reglement-ecrit-2026-03 ;
     note:note "Le règlement signale que la zone A est « concernée par un périmètre de protection d'un captage d'eau potable » et renvoie à l'annexe du PLU. Le périmètre n'a pas été localisé : à vérifier dans les annexes (servitude AS1)." ;
     ant:reglementeZone dos:zone-plu-a, dos:gpu-29174-zone-a-2 .
+
+# ── Corrections proposées : bonnes pratiques (à relire) ──
+<https://kersalous.bzh/reglement> rdfs:comment "Zonage et règlement du PLU autour du pylône."@fr .
